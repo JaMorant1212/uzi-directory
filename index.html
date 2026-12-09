@@ -114,6 +114,34 @@ body::before{background:linear-gradient(100deg,rgba(8,8,16,.91),rgba(8,8,16,.62)
 #explore,.tabs button.active{background:color-mix(in srgb,var(--sky) 68%,white);color:#100d16}
 :focus-visible{outline-color:color-mix(in srgb,var(--sky) 72%,white)}
 @media(max-width:700px){.mast{flex-wrap:wrap;gap:8px}.wall-choice{width:100%;justify-content:space-between}.wall-choice select{width:65%;max-width:none}}
+
+/* Frosted title panel over the selected era's artwork. */
+#deck {
+  background:linear-gradient(115deg,rgba(10,10,18,.72),rgba(10,10,18,.34)),
+    radial-gradient(ellipse at 75% 40%,color-mix(in srgb,var(--glow) 36%,transparent),transparent 65%);
+}
+.deck-copy {
+  position:relative;
+  z-index:3;
+  min-width:0;
+  padding:clamp(18px,3vw,42px);
+  border:1px solid rgba(247,244,255,.30);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(255,255,255,.17),transparent 46%),
+    linear-gradient(110deg,rgba(28,27,39,.70),color-mix(in srgb,var(--glow) 15%,rgba(18,17,27,.63)));
+  box-shadow:inset 0 1px rgba(255,255,255,.30),inset 0 -1px rgba(255,255,255,.06),0 16px 36px rgba(0,0,0,.22);
+  -webkit-backdrop-filter:blur(14px) saturate(125%);
+  backdrop-filter:blur(14px) saturate(125%);
+}
+.deck-copy h1 {color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.32)}
+@media(max-width:650px){
+  .deck-copy {padding:clamp(14px,4vw,22px);border-radius:16px}
+  .deck-copy h1 {font-size:clamp(2.5rem,10vw,3.6rem)}
+}
+@media(prefers-reduced-transparency:reduce){
+  #deck {background:#13121b}
+  .deck-copy {background:#292733;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
 </style>
 </head>
 <body>
