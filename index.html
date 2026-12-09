@@ -170,6 +170,15 @@ body::before{background:linear-gradient(100deg,rgba(8,8,16,.91),rgba(8,8,16,.62)
 .year-chapter summary::after{content:"↗";grid-column:3;grid-row:1/3;align-self:center;color:color-mix(in srgb,var(--sky) 40%,white);font-size:1.35rem}
 .year-chapter summary:is(:hover,:focus-visible){background:linear-gradient(90deg,color-mix(in srgb,var(--sky) 13%,transparent),transparent)}
 @media(max-width:650px){.year-chapter{display:block;padding:16px 0 24px}.year-chapter h3{position:static;margin-bottom:8px}.year-chapter summary{column-gap:12px;padding-inline:0}.year-chapter summary small{font-size:.68rem}}
+
+.record-link,.versions a{color:color-mix(in srgb,var(--sky) 45%,white)}
+.versions{margin:20px 0;border-block:1px solid #ffffff28;padding-bottom:8px}
+.versions h3{margin:16px 0 6px}
+.versions ul{padding:0;margin:0;list-style:none}
+.versions li{display:grid;grid-template-columns:minmax(6rem,auto) 1fr;align-items:baseline;gap:14px;padding:10px 0}
+.versions li+li{border-top:1px solid #ffffff16}
+.versions small{color:#dad5df;line-height:1.5}
+.versions p{margin:.3em 0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -413,9 +422,47 @@ renderShelf();
   const producersOf = t => (t.producers || '').split(/\s*(?:,| & )\s*/).filter(n => n && !/^(unknown|n\/a|-)$/i.test(n));
   let indexed = false;
   const titles = new Map(), people = new Map();
+  const families = new Map();
+  function versionInfo(t) {
+    const primary = t.title.split('|')[0].trim();
+    const match = primary.match(/^(.*?)\s*(?:[\[(]\s*v(?:ersion)?\s*(\d+)\s*[\])]|[\s–-]+v(?:ersion)?\s*(\d+))$/i);
+    const base = (match ? match[1] : primary).trim().toLowerCase().replace(/\s+/g,' ');
+    return {base, number:match ? Number(match[2] || match[3]) : null};
+  }
+  function otherVersions(current) {
+    const family = families.get(versionInfo(current).base) || [];
+    const versions = family.filter(row => row.number !== null && (!current.artists || !row.track.artists ||
+      current.artists.toLowerCase() === row.track.artists.toLowerCase()));
+    const byNumber = new Map();
+    for (const row of versions) {
+      if (!byNumber.has(row.number)) byNumber.set(row.number,[]);
+      byNumber.get(row.number).push(row.track);
+    }
+    if (!byNumber.size || (byNumber.size === 1 && versionInfo(current).number !== null)) return '';
+    const rows = [];
+    for (const number of [...byNumber.keys()].sort((a,b)=>a-b)) {
+      const records = byNumber.get(number);
+      const main = records.filter(t=>t.status !== 'Archived / Misc');
+      for (const t of records.filter(t=>!main.length || main.includes(t) || t.id === current.id)) {
+        const label = 'V'+number;
+        const title = t.id === current.id ? '<strong aria-current="page">'+label+' · Viewing</strong>' : anchor('song',t.id,label);
+        const present = v => v && !/^(?:-|n\/a|unknown)$/i.test(v.trim());
+        const meta = [t.status,t.duration,t.artists,
+          present(t.producers) && 'Prod. '+t.producers,
+          present(t.recordDate) && t.recordDate.replace(/^recorded\s*\|\s*/i,'Recorded '),
+          ...t.title.split('|').slice(1).map(a=>'Alias · '+a.trim())].filter(present);
+        const note = t.notes && !/^(?:-|n\/a|unknown)$/i.test(t.notes) ? '<p>'+esc(t.notes)+'</p>' : '';
+        rows.push('<li>'+title+'<div><small>'+meta.map(esc).join(' · ')+'</small>'+note+'</div></li>');
+      }
+    }
+    return '<section class="versions"><h3>Other versions</h3><ul>'+rows.join('')+'</ul></section>';
+  }
   function indexCatalog() {
     if(indexed || !tracks.length) return;
     for(const t of tracks) {
+      const {base,number} = versionInfo(t);
+      if (!families.has(base)) families.set(base,[]);
+      families.get(base).push({track:t,number});
       for(const alias of new Set(t.title.split('|').map(norm))) {
         if(!titles.has(alias)) titles.set(alias,[]);
         titles.get(alias).push(t);
@@ -432,7 +479,7 @@ renderShelf();
   }
   function trackView(t) {
     const fields = [['Artists',t.artists],['Aliases',t.title.split('|').slice(1).join(' · ')],['Engineers',t.engineers],['Project / era',[t.project,t.era].filter(Boolean).join(' · ')],['Recorded',t.recordDate],['Preview',t.previewDate],['Release / surface',[t.releaseDate,t.date].filter(Boolean).join(' · ')],['Location',t.location],['Duration',t.duration],['Category',t.category],['Files',t.files],['Notes',t.notes],['Sources',t.sources.join(', ')],['Lyrics',t.lyrics]];
-    body.innerHTML='<small>'+esc(t.status)+'</small><h2>'+esc(t.title.split('|')[0])+'</h2><dl><dt>Producers</dt><dd>'+ (producersOf(t).map(p=>anchor('producer',p,p)).join(', ')||esc(t.producers)||'Unknown')+'</dd>'+fields.filter(([,v])=>v&&v!=='-').map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>';
+    body.innerHTML='<small>'+esc(t.status)+'</small><h2>'+esc(t.title.split('|')[0])+'</h2><a class="record-link" href="#song/'+encodeURIComponent(t.id)+'">Recording permalink ↗</a>'+otherVersions(t)+'<dl><dt>Producers</dt><dd>'+ (producersOf(t).map(p=>anchor('producer',p,p)).join(', ')||esc(t.producers)||'Unknown')+'</dd>'+fields.filter(([,v])=>v&&v!=='-').map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>';
   }
   function route() {
     const match = location.hash.match(/^#(view|song|match|producer)\/(.+)$/);
@@ -471,7 +518,7 @@ renderShelf();
   byId('close').onclick=leave;modal.oncancel=e=>{e.preventDefault();leave();};
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href^="#"]');
-    if(a && /^#(view|song|producer|match)\//.test(a.hash)&&!e.ctrlKey&&!e.metaKey){
+    if(a && !a.classList.contains('record-link') && /^#(view|song|producer|match)\//.test(a.hash)&&!e.ctrlKey&&!e.metaKey){
       e.preventDefault();history.pushState({archiveLayer:true},'',a.hash);route();
     }
   });
