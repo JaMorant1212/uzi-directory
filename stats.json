@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-09T17:54:55.488Z",
+  "sourceRows": 9214,
+  "uniqueTracks": 6296,
+  "byStatus": {
+    "Released": 519,
+    "Unreleased": 1791,
+    "Unsurfaced": 1153,
+    "Archived / Misc": 2833
+  },
+  "bySource": {
+    "released": 697,
+    "unreleased": 1804,
+    "unsurfaced": 1309,
+    "misc": 111,
+    "recording-timeline": 2632,
+    "studio-sessions": 46,
+    "release-surface-log": 2615
+  }
+}

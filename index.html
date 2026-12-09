@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uzi Directory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="eyebrow">LIL UZI VERT ARCHIVE</div>
+    <h1>Uzi Directory</h1>
+    <p>Search the catalog across released tracks, unreleased songs, sessions, alternate versions, and surfaced files.</p>
+    <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search titles, aliases, producers, collaborators, notes…" autocomplete="off"></div>
+  </header>
+  <main>
+    <section class="stats" id="stats"></section>
+    <section class="controls">
+      <div class="tabs" id="tabs"><button class="active" data-status="All">All</button><button data-status="Released">Released</button><button data-status="Unreleased">Unreleased</button><button data-status="Unsurfaced">Unsurfaced</button><button data-status="Archived / Misc">Misc</button></div>
+      <div class="filters"><select id="source"><option value="All">All sources</option></select><select id="category"><option value="All">All categories</option></select><select id="era"><option value="All">All eras</option></select></div>
+    </section>
+    <div class="result-head"><span id="result-count">Loading…</span><button id="clear" class="clear">Clear filters</button></div>
+    <section class="grid" id="results"></section>
+  </main>
+  <dialog id="detail"><button class="close" id="close">×</button><div id="detail-content"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,712 @@
+[
+  {
+    "id": "project-lir-0",
+    "project": "LIR",
+    "disc": "Disc 1",
+    "title": "Luv Is Rage",
+    "trackCount": "12",
+    "releaseDate": "October 30, 2015",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-lir-sc-1",
+    "project": "LIR (SC)",
+    "disc": "Disc 2",
+    "title": "LUV Is RAGE (SoundCloud Version)",
+    "trackCount": "16",
+    "releaseDate": "October 30, 2015",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-luv-vs-tw-2",
+    "project": "LUV vs. TW",
+    "disc": "Disc 3",
+    "title": "Lil Uzi Vert Vs. The World",
+    "trackCount": "9",
+    "releaseDate": "April 15, 2016",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-tplt-3",
+    "project": "TPLT",
+    "disc": "Disc 4",
+    "title": "The Perfect LUV Tape",
+    "trackCount": "10",
+    "releaseDate": "July 31, 2016",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-1017-vs-tw-4",
+    "project": "1017 vs. TW",
+    "disc": "Disc 5",
+    "title": "1017 vs. The World",
+    "trackCount": "7",
+    "releaseDate": "November 22, 2016",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-lir-1-5-5",
+    "project": "LIR 1.5",
+    "disc": "Disc 6",
+    "title": "Luv Is Rage 1.5",
+    "trackCount": "4",
+    "releaseDate": "February 26, 2017",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-lir2-6",
+    "project": "LIR2",
+    "disc": "Disc 7",
+    "title": "Luv Is Rage 2",
+    "trackCount": "16",
+    "releaseDate": "August 25, 2017",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-lir2-deluxe-7",
+    "project": "LIR2 (Deluxe)",
+    "disc": "Disc 8",
+    "title": "Luv Is Rage 2 (Deluxe)",
+    "trackCount": "20",
+    "releaseDate": "November 17, 2017",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-ea-8",
+    "project": "EA",
+    "disc": "Disc 9",
+    "title": "Eternal Atake",
+    "trackCount": "18",
+    "releaseDate": "March 6, 2020",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-luv-vs-tw2-9",
+    "project": "LUV vs. TW2",
+    "disc": "Disc 10",
+    "title": "Eternal Atake (Deluxe) - LUV vs. The World 2",
+    "trackCount": "32",
+    "releaseDate": "March 13, 2020",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-pluto-10",
+    "project": "PLUTO",
+    "disc": "Disc 11",
+    "title": "Pluto x Baby Pluto",
+    "trackCount": "16",
+    "releaseDate": "November 13, 2020",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-pluto-deluxe-11",
+    "project": "PLUTO (Deluxe)",
+    "disc": "Disc 12",
+    "title": "Pluto x Baby Pluto (Deluxe)",
+    "trackCount": "24",
+    "releaseDate": "November 20, 2020",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-r-w-12",
+    "project": "R&W",
+    "disc": "Disc 13",
+    "title": "RED & WHITE",
+    "trackCount": "9",
+    "releaseDate": "July 22, 2022",
+    "reissueDates": "July 25 & July 26, 2022",
+    "source": "information"
+  },
+  {
+    "id": "project-p-nk-13",
+    "project": "P!NK",
+    "disc": "Disc 14",
+    "title": "Pink Tape",
+    "trackCount": "26",
+    "releaseDate": "June 30, 2023",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-p-nk-level-1-14",
+    "project": "P!NK: Level 1",
+    "disc": "Disc 15",
+    "title": "Pink Tape: Level 1",
+    "trackCount": "6",
+    "releaseDate": "August 4, 2023",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-p-nk-level-2-15",
+    "project": "P!NK: Level 2",
+    "disc": "Disc 16",
+    "title": "Pink Tape: Level 2",
+    "trackCount": "5",
+    "releaseDate": "August 18, 2023",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-p-nk-level-3-16",
+    "project": "P!NK: Level 3",
+    "disc": "Disc 17",
+    "title": "Pink Tape: Level 3",
+    "trackCount": "5",
+    "releaseDate": "August 25, 2023",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-p-nk-level-4-17",
+    "project": "P!NK: Level 4",
+    "disc": "Disc 18",
+    "title": "Pink Tape: Level 4",
+    "trackCount": "5",
+    "releaseDate": "September 1, 2023",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-p-nk-boss-18",
+    "project": "P!NK: Boss",
+    "disc": "Disc 19",
+    "title": "Pink Tape: Boss Battle",
+    "trackCount": "5",
+    "releaseDate": "September 8, 2023",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-ea-2-19",
+    "project": "EA 2",
+    "disc": "Disc 20",
+    "title": "Eternal Atake 2",
+    "trackCount": "16",
+    "releaseDate": "November 1, 2024",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-mav-20",
+    "project": "MAV",
+    "disc": "Disc 21",
+    "title": "Maverick \"Always Forever\"",
+    "trackCount": "8",
+    "releaseDate": "July 31, 2026",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-livemixtapes-21",
+    "project": "LiveMixtapes",
+    "disc": "N/A",
+    "title": "LiveMixtapes - Singles & Features",
+    "trackCount": "5",
+    "releaseDate": "-",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-youtube-22",
+    "project": "YouTube",
+    "disc": "N/A",
+    "title": "YouTube - Singles & Features",
+    "trackCount": "26",
+    "releaseDate": "-",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-soundcloud-23",
+    "project": "SoundCloud",
+    "disc": "N/A",
+    "title": "SoundCloud - Singles & Features",
+    "trackCount": "116",
+    "releaseDate": "-",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-mainstream-24",
+    "project": "Mainstream",
+    "disc": "N/A",
+    "title": "Mainstream - Singles & Features",
+    "trackCount": "289",
+    "releaseDate": "-",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-total-25",
+    "project": "Total #",
+    "disc": "N/A",
+    "title": "Total Count:",
+    "trackCount": "705",
+    "releaseDate": "-",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-era-26",
+    "project": "ERA:",
+    "disc": "",
+    "title": "Unreleased Discography:",
+    "trackCount": "",
+    "releaseDate": "ERA Start Date:",
+    "reissueDates": "ERA End Date:",
+    "source": "information"
+  },
+  {
+    "id": "project-prpl-27",
+    "project": "PRPL",
+    "disc": "ERA 1",
+    "title": "Purple Thoughtz (Sessions)",
+    "trackCount": "8",
+    "releaseDate": "January 3, 2012*",
+    "reissueDates": "January 19, 2014",
+    "source": "information"
+  },
+  {
+    "id": "project-tru-28",
+    "project": "TRU",
+    "disc": "ERA 2",
+    "title": "The Real Uzi (Sessions)",
+    "trackCount": "20",
+    "releaseDate": "January 19, 2014",
+    "reissueDates": "August 5, 2014",
+    "source": "information"
+  },
+  {
+    "id": "project-lir-29",
+    "project": "LIR",
+    "disc": "ERA 3",
+    "title": "Luv Is Rage (Sessions)",
+    "trackCount": "108",
+    "releaseDate": "August 5, 2014",
+    "reissueDates": "October 30, 2015",
+    "source": "information"
+  },
+  {
+    "id": "project-luv-vs-tw-30",
+    "project": "LUV vs. TW",
+    "disc": "ERA 4",
+    "title": "Lil Uzi Vert Vs. The World (Sessions)",
+    "trackCount": "41",
+    "releaseDate": "October 30, 2015",
+    "reissueDates": "April 15, 2016",
+    "source": "information"
+  },
+  {
+    "id": "project-tplt-31",
+    "project": "TPLT",
+    "disc": "ERA 5",
+    "title": "The Perfect LUV Tape (Sessions)",
+    "trackCount": "16",
+    "releaseDate": "April 15, 2016",
+    "reissueDates": "July 31, 2016",
+    "source": "information"
+  },
+  {
+    "id": "project-lir2-32",
+    "project": "LIR2",
+    "disc": "ERA 6",
+    "title": "Luv Is Rage 2 (Sessions)",
+    "trackCount": "141",
+    "releaseDate": "July 31, 2016",
+    "reissueDates": "August 25, 2017",
+    "source": "information"
+  },
+  {
+    "id": "project-luv-vs-tw2-33",
+    "project": "LUV vs. TW2",
+    "disc": "ERA 7",
+    "title": "Lil Uzi Vert Vs. The World 2 (Sessions)",
+    "trackCount": "201",
+    "releaseDate": "August 25, 2017",
+    "reissueDates": "July 16, 2018*",
+    "source": "information"
+  },
+  {
+    "id": "project-ea-34",
+    "project": "EA",
+    "disc": "ERA 8",
+    "title": "Eternal Atake (Sessions)",
+    "trackCount": "218",
+    "releaseDate": "July 16, 2018*",
+    "reissueDates": "March 6, 2020",
+    "source": "information"
+  },
+  {
+    "id": "project-pluto-35",
+    "project": "PLUTO",
+    "disc": "ERA 9",
+    "title": "Pluto x Baby Pluto (Sessions)",
+    "trackCount": "136",
+    "releaseDate": "March 6, 2020",
+    "reissueDates": "November 13, 2020",
+    "source": "information"
+  },
+  {
+    "id": "project-fy-36",
+    "project": "FY",
+    "disc": "ERA 10",
+    "title": "Forever Young (Sessions)",
+    "trackCount": "192",
+    "releaseDate": "November 13, 2020",
+    "reissueDates": "July 16, 2021*",
+    "source": "information"
+  },
+  {
+    "id": "project-p-nk-37",
+    "project": "P!NK",
+    "disc": "ERA 11",
+    "title": "Pink Tape (Sessions)",
+    "trackCount": "570",
+    "releaseDate": "July 16, 2021*",
+    "reissueDates": "June 30, 2023",
+    "source": "information"
+  },
+  {
+    "id": "project-b16-38",
+    "project": "B16",
+    "disc": "ERA 12",
+    "title": "Barter 16 (Sessions)",
+    "trackCount": "105",
+    "releaseDate": "June 30, 2023",
+    "reissueDates": "September 5, 2023*",
+    "source": "information"
+  },
+  {
+    "id": "project-ea-2-39",
+    "project": "EA 2",
+    "disc": "ERA 13",
+    "title": "Eternal Atake 2 (Sessions)",
+    "trackCount": "7",
+    "releaseDate": "September 5, 2023*",
+    "reissueDates": "November 1, 2024",
+    "source": "information"
+  },
+  {
+    "id": "project-cor-e-40",
+    "project": "Cor(e)",
+    "disc": "ERA 14",
+    "title": "Cor(e) (Sessions)",
+    "trackCount": "15",
+    "releaseDate": "November 1, 2024",
+    "reissueDates": "Present Day",
+    "source": "information"
+  },
+  {
+    "id": "project-total-41",
+    "project": "Total #",
+    "disc": "N/A",
+    "title": "Total Count:",
+    "trackCount": "1763",
+    "releaseDate": "-",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-era-42",
+    "project": "ERA:",
+    "disc": "",
+    "title": "Unsurfaced Discography:",
+    "trackCount": "",
+    "releaseDate": "ERA Start Date:",
+    "reissueDates": "ERA End Date:",
+    "source": "information"
+  },
+  {
+    "id": "project-prpl-43",
+    "project": "PRPL",
+    "disc": "ERA 1",
+    "title": "Purple Thoughtz (Sessions)",
+    "trackCount": "9",
+    "releaseDate": "January 3, 2012*",
+    "reissueDates": "January 19, 2014",
+    "source": "information"
+  },
+  {
+    "id": "project-tru-44",
+    "project": "TRU",
+    "disc": "ERA 2",
+    "title": "The Real Uzi (Sessions)",
+    "trackCount": "12",
+    "releaseDate": "January 19, 2014",
+    "reissueDates": "August 5, 2014",
+    "source": "information"
+  },
+  {
+    "id": "project-lir-45",
+    "project": "LIR",
+    "disc": "ERA 3",
+    "title": "Luv Is Rage (Sessions)",
+    "trackCount": "57",
+    "releaseDate": "August 5, 2014",
+    "reissueDates": "October 30, 2015",
+    "source": "information"
+  },
+  {
+    "id": "project-luv-vs-tw-46",
+    "project": "LUV vs. TW",
+    "disc": "ERA 4",
+    "title": "Lil Uzi Vert Vs. The World (Sessions)",
+    "trackCount": "35",
+    "releaseDate": "October 30, 2015",
+    "reissueDates": "April 15, 2016",
+    "source": "information"
+  },
+  {
+    "id": "project-tplt-47",
+    "project": "TPLT",
+    "disc": "ERA 5",
+    "title": "The Perfect LUV Tape (Sessions)",
+    "trackCount": "24",
+    "releaseDate": "April 15, 2016",
+    "reissueDates": "July 31, 2016",
+    "source": "information"
+  },
+  {
+    "id": "project-lir2-48",
+    "project": "LIR2",
+    "disc": "ERA 6",
+    "title": "Luv Is Rage 2 (Sessions)",
+    "trackCount": "106",
+    "releaseDate": "July 31, 2016",
+    "reissueDates": "August 25, 2017",
+    "source": "information"
+  },
+  {
+    "id": "project-luv-vs-tw2-49",
+    "project": "LUV vs. TW2",
+    "disc": "ERA 7",
+    "title": "Lil Uzi Vert Vs. The World 2 (Sessions)",
+    "trackCount": "143",
+    "releaseDate": "August 25, 2017",
+    "reissueDates": "July 16, 2018*",
+    "source": "information"
+  },
+  {
+    "id": "project-ea-50",
+    "project": "EA",
+    "disc": "ERA 8",
+    "title": "Eternal Atake (Sessions)",
+    "trackCount": "105",
+    "releaseDate": "July 16, 2018*",
+    "reissueDates": "March 6, 2020",
+    "source": "information"
+  },
+  {
+    "id": "project-pluto-51",
+    "project": "PLUTO",
+    "disc": "ERA 9",
+    "title": "Pluto x Baby Pluto (Sessions)",
+    "trackCount": "108",
+    "releaseDate": "March 6, 2020",
+    "reissueDates": "November 13, 2020",
+    "source": "information"
+  },
+  {
+    "id": "project-fy-52",
+    "project": "FY",
+    "disc": "ERA 10",
+    "title": "Forever Young (Sessions)",
+    "trackCount": "104",
+    "releaseDate": "November 13, 2020",
+    "reissueDates": "July 16, 2021",
+    "source": "information"
+  },
+  {
+    "id": "project-p-nk-53",
+    "project": "P!NK",
+    "disc": "ERA 11",
+    "title": "Pink Tape (Sessions)",
+    "trackCount": "311",
+    "releaseDate": "July 16, 2021*",
+    "reissueDates": "June 30, 2023",
+    "source": "information"
+  },
+  {
+    "id": "project-b16-54",
+    "project": "B16",
+    "disc": "ERA 12",
+    "title": "Barter 16 (Sessions)",
+    "trackCount": "132",
+    "releaseDate": "June 30, 2023",
+    "reissueDates": "September 5, 2023*",
+    "source": "information"
+  },
+  {
+    "id": "project-ea-2-55",
+    "project": "EA 2",
+    "disc": "ERA 13",
+    "title": "Eternal Atake 2 (Sessions)",
+    "trackCount": "167",
+    "releaseDate": "September 5, 2023*",
+    "reissueDates": "November 1, 2024",
+    "source": "information"
+  },
+  {
+    "id": "project-cor-e-56",
+    "project": "Cor(e)",
+    "disc": "ERA 14",
+    "title": "Cor(e) (Sessions)",
+    "trackCount": "90",
+    "releaseDate": "November 1, 2024",
+    "reissueDates": "Present Day",
+    "source": "information"
+  },
+  {
+    "id": "project-total-57",
+    "project": "Total #",
+    "disc": "N/A",
+    "title": "Total Count:",
+    "trackCount": "1403",
+    "releaseDate": "-",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-prpl-59",
+    "project": "PRPL",
+    "disc": "N/A",
+    "title": "Purple Thoughtz EP, Vol 1",
+    "trackCount": "8",
+    "releaseDate": "January 19, 2014.",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-tru-60",
+    "project": "TRU",
+    "disc": "N/A",
+    "title": "The Real Uzi",
+    "trackCount": "17",
+    "releaseDate": "August 5, 2014",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-lir2-tv-61",
+    "project": "LIR2 (TV)",
+    "disc": "N/A",
+    "title": "Luv Is Rage 2 (Television Mixes)",
+    "trackCount": "5",
+    "releaseDate": "-",
+    "reissueDates": "March 28 - August 23, 2017.",
+    "source": "information"
+  },
+  {
+    "id": "project-lir2-jp-62",
+    "project": "LIR2 (JP)",
+    "disc": "N/A",
+    "title": "Luv Is Rage 2 (Japanese CD Version)",
+    "trackCount": "22",
+    "releaseDate": "December 20, 2017",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-ea-draft-63",
+    "project": "EA (Draft)",
+    "disc": "N/A",
+    "title": "Eternal Atake (July 2019 Draft)",
+    "trackCount": "18",
+    "releaseDate": "",
+    "reissueDates": "",
+    "source": "information"
+  },
+  {
+    "id": "project-p-nk-misc-64",
+    "project": "P!NK (Misc.)",
+    "disc": "N/A",
+    "title": "Pink Tape (Sessions) [Television Mixes]",
+    "trackCount": "1",
+    "releaseDate": "-",
+    "reissueDates": "July 24, 2021 - May 28, 2023",
+    "source": "information"
+  },
+  {
+    "id": "project-ef-av-65",
+    "project": "EF (AV)",
+    "disc": "N/A",
+    "title": "Endless Fashion (Alternate Versions)",
+    "trackCount": "2",
+    "releaseDate": "August 18, 2023.",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-ea-2-cd-66",
+    "project": "EA 2 (CD)",
+    "disc": "N/A",
+    "title": "Eternal Atake 2 (CD Version)",
+    "trackCount": "16",
+    "releaseDate": "November 1, 2024",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-cd-vinyl-67",
+    "project": "CD & Vinyl",
+    "disc": "N/A",
+    "title": "CD, Digital & Vinyl Mixes",
+    "trackCount": "22",
+    "releaseDate": "-",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-total-68",
+    "project": "Total #",
+    "disc": "N/A",
+    "title": "Total Count:",
+    "trackCount": "111",
+    "releaseDate": "-",
+    "reissueDates": "-",
+    "source": "information"
+  },
+  {
+    "id": "project-drive-69",
+    "project": "Drive:",
+    "disc": "",
+    "title": "Discography Compilation:",
+    "trackCount": "",
+    "releaseDate": "Notes:",
+    "reissueDates": "",
+    "source": "information"
+  },
+  {
+    "id": "project-total-70",
+    "project": "Total #",
+    "disc": "N/A",
+    "title": "Total File Count:",
+    "trackCount": "2579",
+    "releaseDate": "-",
+    "reissueDates": "",
+    "source": "information"
+  },
+  {
+    "id": "project-total-71",
+    "project": "Total #",
+    "disc": "N/A",
+    "title": "Total Count (Including Unsurfaced):",
+    "trackCount": "3982",
+    "releaseDate": "-",
+    "reissueDates": "",
+    "source": "information"
+  }
+]
