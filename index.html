@@ -63,6 +63,24 @@ dialog{max-height:86dvh;overflow:auto;border-color:#69546e}dialog h2,.card h2,.c
 @media(max-width:650px){.hero{grid-template-columns:1fr;padding:24px;gap:24px}.turntable{display:grid;grid-template-columns:36% 1fr;align-items:center}.turntable #featured-cover{grid-row:span 2}.deck-info{margin:0}.transport>*{padding:9px}.deck-copy{position:relative;z-index:2}.hero h1{margin:14px 0 18px}.filters{min-width:0}.record-head{gap:12px}}
 @media(prefers-reduced-motion:no-preference){#featured-cover.swap{animation:flip-in .24s ease-out}@keyframes flip-in{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+/* The atmosphere follows the record on the deck. */
+@property --sky { syntax:"<color>"; inherits:true; initial-value:#8154ff; }
+:root { --sky:#8154ff; background:#080810; }
+body { background:transparent; isolation:isolate; }
+body::before, body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:-1; }
+body::before {
+  background:
+    radial-gradient(ellipse at 13% 20%,color-mix(in srgb,var(--sky) 30%,transparent),transparent 54%),
+    radial-gradient(ellipse at 92% 77%,color-mix(in srgb,var(--sky) 18%,transparent),transparent 43%),
+    linear-gradient(145deg,#0d0b18,#090910 56%,#10101b);
+}
+body::after {
+  opacity:.48;
+  background-image:radial-gradient(1px 1px at 19px 37px,#e4e1ff 85%,transparent),radial-gradient(1.3px 1.3px at 89px 13px,#c4b2f4 70%,transparent),radial-gradient(1px 1px at 41px 67px,#beb8db 80%,transparent);
+  background-size:157px 213px,283px 251px,107px 139px;
+  mask-image:linear-gradient(108deg,#000,transparent 39%,transparent 62%,#000);
+}
+@media(prefers-reduced-motion:no-preference) { :root {transition:--sky .45s ease-out} }
 </style>
 </head>
 <body>
@@ -168,6 +186,7 @@ renderShelf();
     const item = eras[selected];
     const accent = {'Eternal Atake V1':'#8154ff','Pink Tape V1':'#ff469b','All White':'#c3ccde'};
     byId('deck').style.setProperty('--glow',accent[item.name] || ['#7670cf','#c34b88','#687fb8'][selected%3]);
+    document.documentElement.style.setProperty('--sky', byId('deck').style.getPropertyValue('--glow'));
     const sleeve = byId('featured-cover');
     sleeve.replaceChildren(item.cover.cloneNode(true));
     sleeve.classList.remove('swap');void sleeve.offsetWidth;sleeve.classList.add('swap');
