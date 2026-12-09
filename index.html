@@ -26,24 +26,38 @@ body{background:radial-gradient(ellipse at 78% 0%,#38245a 0,transparent 38rem),#
 .jacket img,.rage-sleeve{width:84%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:3px;box-shadow:4px 2px 10px #09070e80}
 .rage-sleeve{display:grid;align-content:center;text-align:center;background:linear-gradient(145deg,#230b1c,#8c244b 55%,#29152c);color:#ffe6ec;font:900 clamp(.75rem,2vw,1.3rem)/1 system-ui;letter-spacing:-.04em}
 .rage-sleeve i{font:italic bold 3.4rem/1 Georgia,serif}
-.era-caption{margin:12px;color:#cfc2dc;font-size:.85rem}.era-caption a{color:#e2bcff}.sleeve ul{padding-left:30px}</style>
+.era-caption{margin:12px;color:#cfc2dc;font-size:.85rem}.era-caption a{color:#e2bcff}.sleeve ul{padding-left:30px}/* Pink Tape-inspired tour poster and archive shelf */
+body { background:#100e14; --pink:#ff92c9; --line:#38333c }
+.mast { max-width:1180px; margin:auto; padding:20px 24px; display:flex; align-items:center; justify-content:space-between }
+.mast a { color:#f6eef4; text-decoration:none }
+.mast>a { font:bold italic 1rem/1 system-ui; letter-spacing:-.06em }
+.mast span { color:#ff71b5; margin:0 .25em }
+.mast nav { display:flex; gap:22px; font: .8rem monospace }
+.hero { isolation:isolate; position:relative; overflow:hidden; max-width:1132px; padding:clamp(24px,5vw,64px); background:#281324; border-radius:4px }
+.hero-art { position:absolute; inset:0 0 0 25%; z-index:-1; overflow:hidden; }
+.hero-art img { width:100%; height:100%; object-fit:cover; object-position:center 38%; }
+.hero-art::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#281324 1%,#281324cb 21%,transparent 75%),linear-gradient(0deg,#2314209c,transparent 40%) }
+.hero h1 { font:900 clamp(4rem,8.5vw,7rem)/.82 system-ui; letter-spacing:-.085em; margin:22px 0;color:white }
+.hero h1 em { color:#ff94cb }.hero .eyebrow {color:#ffd8ec;font:700 .74rem monospace;letter-spacing:.12em}
+.hero p {max-width:35ch;color:#f6e8ef}.search-wrap {max-width:480px;border-radius:6px;margin-top:18px}.search-wrap input{min-width:0}
+.stats {gap:0;border-bottom:1px solid var(--line);margin:0}.stat {border:0;border-radius:0;background:transparent}.stat b {font-variant-numeric:tabular-nums}
+.collection {display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.collection h2 {margin:0}.collection input {grid-column:1/-1;margin:0}.albums,#no-projects {grid-column:1/-1}.albums{grid-template-columns:repeat(4,minmax(0,1fr))}
+#all-eras {color:#ffadd6;border:1px solid #775168;background:transparent;border-radius:100px;padding:9px 14px;cursor:pointer}
+.sleeve {background:#1a171e;border-color:#403840;border-radius:8px}.sleeve summary strong{letter-spacing:-.025em}
+.grid {display:block}.card {display:grid;grid-template-columns:120px 1.2fr 1fr minmax(80px,.5fr);align-items:center;gap:16px;min-height:72px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:12px}.card .badge{justify-self:start}.card h2,.card .bottom{margin:0}.card:hover{background:#261c28;transform:none;box-shadow:none}
+@media(max-width:700px){.hero{border-radius:0}.hero-art{left:12%}.hero-art::after{background:linear-gradient(90deg,#281324f5,#28132495 50%,#28132425)}.albums{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:12px}.card{grid-template-columns:1fr auto;gap:6px}.card h2{grid-column:1;grid-row:1}.card .badge{grid-column:2;grid-row:1}.card .bottom{grid-column:1/-1}.collection input{width:100%}}
+</style>
 </head>
 <body>
-  <header class="hero">
-    <div class="eyebrow">LIL UZI VERT ARCHIVE</div>
-    <h1>Uzi Directory</h1>
-    <p>Search the catalog across released tracks, unreleased songs, sessions, alternate versions, and surfaced files.</p>
-    <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search titles, aliases, producers, collaborators, notes…" autocomplete="off"></div>
-  <nav class="archive-nav" aria-label="Archive"><a href="#catalog">Tracks</a><a href="#projects">Era/Album</a></nav></header>
+  <div class="mast"><a href="#" aria-label="Uzi Directory home">UZI<span>✦</span>DIRECTORY</a><nav aria-label="Main navigation"><a href="#projects">Era/Album</a><a href="#catalog">Tracks</a></nav></div><header class="hero"><div class="hero-art" aria-hidden="true"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/29/a3/34/29a3341f-2cd6-9661-f8f7-e154478b8491/075679677983.jpg/400x400bb.jpg" alt=""></div>
+    <div class="eyebrow">LIL UZI VERT · FAN ARCHIVE</div>
+    <h1>Uzi<br><em>Directory</em></h1>
+    <p>From the first tapes to the unreleased sessions. Explore the music era by era.</p>
+    <div class="search-wrap"><span>⌕</span><input id="search" aria-label="Search track catalog, press Enter to view results" type="search" placeholder="Search tracks or producers · press Enter" autocomplete="off"></div>
+  </header>
   <main>
     <section class="stats" id="stats"></section>
-    <h2 id="catalog">Track catalog</h2><section class="controls">
-      <div class="tabs" id="tabs"><button class="active" data-status="All">All</button><button data-status="Released">Released</button><button data-status="Unreleased">Unreleased</button><button data-status="Unsurfaced">Unsurfaced</button><button data-status="Archived / Misc">Misc</button></div>
-      <div class="filters"><select id="source"><option value="All">All sources</option></select><select id="category"><option value="All">All categories</option></select><select id="era"><option value="All">All eras</option></select></div>
-    </section>
-    <div class="result-head"><span id="result-count">Loading…</span><button id="clear" class="clear">Clear filters</button></div>
-    <section class="grid" id="results"></section>
-  <section class="collection" id="projects"><h2>Era/Album</h2><input id="project-search" type="search" aria-label="Find a project" placeholder="Find an era, album or edition…"><div class="albums"><details class="sleeve"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" width="400" height="400" alt="" src="https://audio.unreleased.world/covers/lil-uzi-vert/eternal-atake-v1-d8fc418178.jpg"></span><strong>Eternal Atake V1</strong><small>Recording era · EA V1</small></summary><p class="era-caption">Selected era tracks</p><ul><li>Harley</li><li>Can't Fail</li><li>Crazy Girl</li></ul><p class="era-caption"><a href="https://www.unreleased.world/liluzivert/eternal-atake-v1">Full community era listing ↗</a></p></details>
+    <section class="collection" id="projects"><h2>Era/Album</h2><button type="button" id="all-eras" aria-expanded="false" aria-controls="era-grid">Browse all 25</button><input id="project-search" type="search" aria-label="Find a project" placeholder="Find an era, album or edition…"><div class="albums" id="era-grid"><details class="sleeve"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" width="400" height="400" alt="" src="https://audio.unreleased.world/covers/lil-uzi-vert/eternal-atake-v1-d8fc418178.jpg"></span><strong>Eternal Atake V1</strong><small>Recording era · EA V1</small></summary><p class="era-caption">Selected era tracks</p><ul><li>Harley</li><li>Can't Fail</li><li>Crazy Girl</li></ul><p class="era-caption"><a href="https://www.unreleased.world/liluzivert/eternal-atake-v1">Full community era listing ↗</a></p></details>
 <details class="sleeve"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" width="400" height="400" alt="" src="https://audio.unreleased.world/covers/lil-uzi-vert/delta-pink-v1-80e2bfbd33.jpg"></span><strong>Pink Tape V1</strong><small>Recording era · Delta Pink V1</small></summary><p class="era-caption">Selected era tracks</p><ul><li>Red Wraith</li><li>Confessions</li><li>Cheaper To Keep Her</li></ul><p class="era-caption"><a href="https://www.unreleased.world/liluzivert/delta-pink-v1">Full community era listing ↗</a></p></details>
 <details class="sleeve"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" width="400" height="400" alt="" src="https://audio.unreleased.world/covers/lil-uzi-vert/forever-young-v1-eb00cdbceb.jpg"></span><strong>Forever Young V1</strong><small>Recording era · FY V1</small></summary><p class="era-caption">Selected era tracks</p><ul><li>Forever Young Intro</li><li>Fall Off</li><li>Percs</li></ul><p class="era-caption"><a href="https://www.unreleased.world/liluzivert/forever-young-v1">Full community era listing ↗</a></p></details>
 <details class="sleeve"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" width="400" height="400" alt="" src="https://audio.unreleased.world/covers/lil-uzi-vert/all-white.png"></span><strong>All White</strong><small>Recording era · Post–Eternal Atake 2</small></summary><p class="era-caption">Selected era tracks</p><ul><li>Radar</li><li>We All Fall (V4)</li><li>GT-R (Freestyle)</li></ul><p class="era-caption"><a href="https://www.unreleased.world/liluzivert/all-white">Full community era listing ↗</a></p></details><details class="sleeve" style="--h:270"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" decoding="async" width="400" height="400" src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/07/8a/4a/078a4a95-1f64-4cf4-4659-276bd9a3ce64/075679916037.jpg/400x400bb.jpg" alt=""></span><strong>Luv Is Rage</strong><small>October 30, 2015 · 12 tracks</small></summary><ol><li>Safe House</li><li>Banned From TV</li><li>Super SaiyanSuper Saiyan (Pt. 1) | Super Saiyan Trunks</li><li>7AM</li><li>Yamborghini Dream (feat. Young Thug)</li><li>Right Now</li><li>Top</li><li>All My Chains</li><li>Belly</li><li>Enemies</li><li>Ballin</li><li>Paradise</li></ol></details>
@@ -66,17 +80,34 @@ body{background:radial-gradient(ellipse at 78% 0%,#38245a 0,transparent 38rem),#
 <details class="sleeve" style="--h:213"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" decoding="async" width="400" height="400" src="https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f8/4b/3a/f84b3aef-652e-ea41-b356-47d2e1c11241/5059460226890.jpg/400x400bb.jpg" alt=""></span><strong>Pink Tape: Level 4</strong><small>September 1, 2023 · 5 tracks</small></summary><ol><li>Suicide Doors</li><li>Just Wanna Rock</li><li>Crush 'Em</li><li>Amped</li><li>x2</li></ol></details>
 <details class="sleeve" style="--h:252"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" decoding="async" width="400" height="400" src="https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/48/38/b4/4838b416-b9a0-8e82-a195-264fb3af8123/5059460226906.jpg/400x400bb.jpg" alt=""></span><strong>Pink Tape: Boss Battle</strong><small>September 8, 2023 · 5 tracks</small></summary><ol><li>Nakamura</li><li>Fire Alarm (feat. Snow Strippers)</li><li>CS</li><li>Werewolf (feat. Bring Me The Horizon)</li><li>The End (feat. BABYMETAL)</li></ol></details>
 <details class="sleeve" style="--h:291"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" decoding="async" width="400" height="400" src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cc/1a/0e/cc1a0e1d-411b-c78d-5133-745a7ce7d9b4/075679627445.jpg/400x400bb.jpg" alt=""></span><strong>Eternal Atake 2</strong><small>November 1, 2024 · 16 tracks</small></summary><ol><li>We Good</li><li>Light Year (Practice)</li><li>Meteor Man</li><li>Paars In The Mars</li><li>The Rush (feat. Big Time Rush)</li><li>Not An Option</li><li>She Stank</li><li>Mr Chow</li><li>Lyft Em Up</li><li>Chips and Dip</li><li>Black Hole</li><li>Chill Bae</li><li>Goddard Song</li><li>PerkySex</li><li>Conceited</li><li>Space High</li></ol></details>
-<details class="sleeve" style="--h:330"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" decoding="async" width="400" height="400" src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/42/cb/41/42cb41cd-d076-cbe8-f0b2-97bf806c8f54/8721554073518.png/400x400bb.jpg" alt=""></span><strong>Maverick &quot;Always Forever&quot;</strong><small>July 31, 2026 · 8 tracks</small></summary><ol><li>Maverick Intro</li><li>Go !</li><li>Poured</li><li>223</li><li>Yoko</li><li>Gas. Brake.</li><li>Say It Was</li><li>London</li></ol></details></div><p id="no-projects" hidden>No matching projects.</p></section></main>
+<details class="sleeve" style="--h:330"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" decoding="async" width="400" height="400" src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/42/cb/41/42cb41cd-d076-cbe8-f0b2-97bf806c8f54/8721554073518.png/400x400bb.jpg" alt=""></span><strong>Maverick &quot;Always Forever&quot;</strong><small>July 31, 2026 · 8 tracks</small></summary><ol><li>Maverick Intro</li><li>Go !</li><li>Poured</li><li>223</li><li>Yoko</li><li>Gas. Brake.</li><li>Say It Was</li><li>London</li></ol></details></div><p id="no-projects" hidden>No matching projects.</p></section><h2 id="catalog">Track catalog</h2><section class="controls">
+      <div class="tabs" id="tabs"><button class="active" data-status="All">All</button><button data-status="Released">Released</button><button data-status="Unreleased">Unreleased</button><button data-status="Unsurfaced">Unsurfaced</button><button data-status="Archived / Misc">Misc</button></div>
+      <div class="filters"><select id="source"><option value="All">All sources</option></select><select id="category"><option value="All">All categories</option></select><select id="era"><option value="All">All eras</option></select></div>
+    </section>
+    <div class="result-head"><span id="result-count">Loading…</span><button id="clear" class="clear">Clear filters</button></div>
+    <section class="grid" id="results"></section>
+  </main>
   <dialog id="detail"><button class="close" id="close">×</button><div id="detail-content"></div></dialog>
   <script src="app.js"></script>
 <script>
 const projectCards = Array.from(document.querySelectorAll('.sleeve'));
-document.getElementById('project-search').addEventListener('input', event => {
-  const query = event.target.value.trim().toLowerCase();
-  for (const card of projectCards) {
-    card.hidden = !card.querySelector('summary').textContent.toLowerCase().includes(query);
-  }
+const browse = document.getElementById('all-eras');
+const queryField = document.getElementById('project-search');
+let expanded = false;
+function renderShelf() {
+  const query = queryField.value.trim().toLowerCase();
+  projectCards.forEach((card, index) => {
+    card.hidden = query ? !card.querySelector('summary').textContent.toLowerCase().includes(query) : !expanded && index >= 4;
+  });
+  browse.hidden = Boolean(query);
+  browse.textContent = expanded ? 'Show fewer' : 'Browse all ' + projectCards.length;
+  browse.setAttribute('aria-expanded', String(expanded));
   document.getElementById('no-projects').hidden = projectCards.some(card => !card.hidden);
+}
+browse.onclick = () => { expanded = !expanded; renderShelf(); };
+queryField.addEventListener('input', renderShelf);
+renderShelf();
+document.getElementById('search').addEventListener('keydown', event => {
+  if (event.key === 'Enter') document.getElementById('catalog').scrollIntoView();
 });
-</script></body>
-</html>
+</script></body></html>
