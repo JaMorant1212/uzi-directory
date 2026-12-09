@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Uzi Directory</title>
   <link rel="stylesheet" href="styles.css">
+<style>
+body{background:radial-gradient(ellipse at 78% 0%,#38245a 0,transparent 38rem),#0e0b17}
+.hero{padding-top:54px}.hero h1{letter-spacing:-.075em;color:#f1eaff}.hero .eyebrow{color:#e3a4ff}
+.search-wrap:focus-within{outline:3px solid #ce9cff}
+.archive-nav{display:flex;gap:10px;margin-top:20px}.archive-nav a{color:#eee2ff;text-decoration:none;padding:9px 16px;border:1px solid #695180;border-radius:24px}.archive-nav a:hover{background:#44315c}
+.collection{margin:42px 0}.collection h2,#catalog{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.055em;margin:0 0 16px}
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px;align-items:start}
+.sleeve{border:1px solid #493a59;border-radius:14px;background:#1b1526;overflow:hidden}
+.sleeve summary{cursor:pointer;padding:12px;list-style:none}.sleeve summary::-webkit-details-marker{display:none}.sleeve summary:focus-visible{outline:3px solid #dfafff;outline-offset:-3px}
+.jacket{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:end;height:105px;border-radius:7px;padding:10px;background:linear-gradient(130deg,hsl(var(--h) 62% 68%),hsl(var(--h) 63% 29%))}
+.jacket:before{content:"";position:absolute;z-index:-1;width:160px;height:160px;top:-48px;right:-25px;border-radius:50%;background:repeating-radial-gradient(circle,#1a1225 0 2px,#44364e 3px,#17101c 4px);box-shadow:0 6px 16px #17102070}
+.jacket b{color:white;text-shadow:0 1px 4px #241732;font:800 1.45rem/1 system-ui}.sleeve strong,.sleeve small{display:block;margin-top:10px}.sleeve small{color:#c5b5d2}.sleeve:hover,.sleeve[open]{border-color:#c08be5}.sleeve ol{margin:0 12px 14px;padding:10px 0 0 28px;border-top:1px solid #48384f}.sleeve li{padding:4px;color:#e2d7ed}
+.collection input{padding:12px 14px;background:#201929;color:white;border:1px solid #655074;border-radius:8px;margin-bottom:16px;width:min(100%,360px)}
+@media(max-width:650px){.hero{padding-top:36px}.albums{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.jacket{height:80px}.sleeve strong{font-size:.95rem}.filters select{max-width:100%}}
+</style>
 </head>
 <body>
   <header class="hero">
@@ -12,17 +27,46 @@
     <h1>Uzi Directory</h1>
     <p>Search the catalog across released tracks, unreleased songs, sessions, alternate versions, and surfaced files.</p>
     <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search titles, aliases, producers, collaborators, notes…" autocomplete="off"></div>
-  </header>
+  <nav class="archive-nav" aria-label="Archive"><a href="#catalog">Tracks</a><a href="#projects">Projects</a></nav></header>
   <main>
     <section class="stats" id="stats"></section>
-    <section class="controls">
+    <h2 id="catalog">Track catalog</h2><section class="controls">
       <div class="tabs" id="tabs"><button class="active" data-status="All">All</button><button data-status="Released">Released</button><button data-status="Unreleased">Unreleased</button><button data-status="Unsurfaced">Unsurfaced</button><button data-status="Archived / Misc">Misc</button></div>
       <div class="filters"><select id="source"><option value="All">All sources</option></select><select id="category"><option value="All">All categories</option></select><select id="era"><option value="All">All eras</option></select></div>
     </section>
     <div class="result-head"><span id="result-count">Loading…</span><button id="clear" class="clear">Clear filters</button></div>
     <section class="grid" id="results"></section>
-  </main>
+  <section class="collection" id="projects"><h2>Projects &amp; albums</h2><input id="project-search" type="search" aria-label="Find a project" placeholder="Find an album or edition…"><div class="albums"><details class="sleeve" style="--h:270"><summary><span class="jacket" aria-hidden="true"><b>LIR</b></span><strong>Luv Is Rage</strong><small>October 30, 2015 · 12 tracks</small></summary><ol><li>Safe House</li><li>Banned From TV</li><li>Super SaiyanSuper Saiyan (Pt. 1) | Super Saiyan Trunks</li><li>7AM</li><li>Yamborghini Dream (feat. Young Thug)</li><li>Right Now</li><li>Top</li><li>All My Chains</li><li>Belly</li><li>Enemies</li><li>Ballin</li><li>Paradise</li></ol></details>
+<details class="sleeve" style="--h:309"><summary><span class="jacket" aria-hidden="true"><b>LIR (SC)</b></span><strong>LUV Is RAGE (SoundCloud Version)</strong><small>October 30, 2015 · 16 tracks</small></summary><ol><li>Safe House</li><li>Banned From TV</li><li>Super SaiyanSuper Saiyan (Pt. 1) | Super Saiyan Trunks</li><li>7am</li><li>Yamborghini Dream (feat. Young Thug)</li><li>Right Now</li><li>Moist</li><li>Top</li><li>Queso (feat. Wiz Khalifa)</li><li>All My Chains</li><li>Belly</li><li>Wit My Crew X 1987</li><li>Nuyork Nights At 21</li><li>Enemies</li><li>Ballin' To The End</li><li>Paradise</li></ol></details>
+<details class="sleeve" style="--h:348"><summary><span class="jacket" aria-hidden="true"><b>LUV vs. TW</b></span><strong>Lil Uzi Vert Vs. The World</strong><small>April 15, 2016 · 9 tracks</small></summary><ol><li>Canadian Goose</li><li>Hi Roller</li><li>Money Longer</li><li>Grab the Wheel</li><li>You Was Right</li><li>Baby Are You Home</li><li>Ps &amp; QsMade It Mines</li><li>Team Rocket</li><li>Scott And Ramona</li></ol></details>
+<details class="sleeve" style="--h:27"><summary><span class="jacket" aria-hidden="true"><b>TPLT</b></span><strong>The Perfect LUV Tape</strong><small>July 31, 2016 · 10 tracks</small></summary><ol><li>Do What I Want</li><li>Of Course We Ghetto Flowers (feat. Playboi Carti &amp; Offset)</li><li>Original Uzi (4 of Us)</li><li>Money Mitch</li><li>SideLine Watching (Hold Up)</li><li>I Can Drive</li><li>You're Lost</li><li>Erase Your Social</li><li>Ronda (Winners)</li><li>Seven Million (feat. Future)</li></ol></details>
+<details class="sleeve" style="--h:66"><summary><span class="jacket" aria-hidden="true"><b>1017 vs. TW</b></span><strong>1017 vs. The World</strong><small>November 22, 2016 · 7 tracks</small></summary><ol><li>Changed My Phone</li><li>Today!!</li><li>Blonde Brigitte</li><li>Threesome</li><li>Fresh</li><li>IN O4'</li><li>Secure the Bag</li></ol></details>
+<details class="sleeve" style="--h:105"><summary><span class="jacket" aria-hidden="true"><b>LIR 1.5</b></span><strong>Luv Is Rage 1.5</strong><small>February 26, 2017 · 4 tracks</small></summary><ol><li>Boring shit</li><li>LUV SCARS K.o 1600</li><li>XO TOUR Llif3</li><li>YSL</li></ol></details>
+<details class="sleeve" style="--h:144"><summary><span class="jacket" aria-hidden="true"><b>LIR2</b></span><strong>Luv Is Rage 2</strong><small>August 25, 2017 · 16 tracks</small></summary><ol><li>Two®</li><li>444+222</li><li>Sauce It Up</li><li>No Sleep Leak</li><li>The Way Life Goes (feat. Oh Wonder)</li><li>For Real</li><li>Feelings Mutual</li><li>Neon Guts (feat. Pharrell Williams)</li><li>Early 20 Rager</li><li>UnFazed (feat. The Weeknd)</li><li>Pretty Mami</li><li>How To Talk</li><li>X</li><li>Malfunction</li><li>Dark Queen</li><li>XO TOUR Llif3</li></ol></details>
+<details class="sleeve" style="--h:183"><summary><span class="jacket" aria-hidden="true"><b>LIR2 (Deluxe)</b></span><strong>Luv Is Rage 2 (Deluxe)</strong><small>November 17, 2017 · 4 tracks</small></summary><ol><li>Skir Skirr</li><li>Loaded</li><li>Diamonds All on My Wrist</li><li>20 Min</li></ol></details>
+<details class="sleeve" style="--h:222"><summary><span class="jacket" aria-hidden="true"><b>EA</b></span><strong>Eternal Atake</strong><small>March 6, 2020 · 18 tracks</small></summary><ol><li>Baby Pluto</li><li>Lo Mein</li><li>Silly Watch</li><li>POP</li><li>You Better Move</li><li>Homecoming</li><li>I'm Sorry</li><li>Celebration Station</li><li>Bigger Than Life</li><li>Chrome Heart Tags</li><li>Bust Me</li><li>Prices</li><li>Urgency (feat. Syd)</li><li>Venetia</li><li>Secure The Bag</li><li>P2</li><li>Futsal Shuffle 2020</li><li>That Way</li></ol></details>
+<details class="sleeve" style="--h:261"><summary><span class="jacket" aria-hidden="true"><b>LUV vs. TW2</b></span><strong>Eternal Atake (Deluxe) - LUV vs. The World 2</strong><small>March 13, 2020 · 14 tracks</small></summary><ol><li>Myron</li><li>Lotus</li><li>Bean (Kobe) [feat. Chief Keef]</li><li>Yessirskiii (with 21 Savage)</li><li>Wassup (feat. Future)</li><li>Strawberry Peels (feat. Young Thug &amp; Gunna)</li><li>I Can Show You</li><li>Moon Relate</li><li>Come This Way</li><li>Trap This Way (This Way)</li><li>No Auto (feat. Lil Durk)</li><li>Money Spread (feat. Young Nudy)</li><li>Got the Guap (feat. Young Thug)</li><li>Leaders (feat. NAV)</li></ol></details>
+<details class="sleeve" style="--h:300"><summary><span class="jacket" aria-hidden="true"><b>PLUTO</b></span><strong>Pluto x Baby Pluto</strong><small>November 13, 2020 · 16 tracks</small></summary><ol><li>Stripes Like Burberry</li><li>Marni on Me</li><li>Sleeping on the Floor</li><li>Real Baby Pluto</li><li>Drankin N Smokin</li><li>Million Dollar Play</li><li>Plastic</li><li>That's It</li><li>Bought a Bad Bitch</li><li>Rockstar Chainz</li><li>Lullaby</li><li>She Never Been to Pluto</li><li>Off Dat</li><li>I Don't Wanna Break Up</li><li>Bankroll</li><li>Moment of Clarity</li></ol></details>
+<details class="sleeve" style="--h:339"><summary><span class="jacket" aria-hidden="true"><b>PLUTO (Deluxe)</b></span><strong>Pluto x Baby Pluto (Deluxe)</strong><small>November 20, 2020 · 8 tracks</small></summary><ol><li>Tic Tac</li><li>My Legacy</li><li>Heart in Pieces</li><li>Because of You</li><li>Bust a Move</li><li>Baby Sasuke</li><li>Patek</li><li>Over Your Head</li></ol></details>
+<details class="sleeve" style="--h:18"><summary><span class="jacket" aria-hidden="true"><b>R&amp;W</b></span><strong>RED &amp; WHITE</strong><small>July 22, 2022 · 4 tracks</small></summary><ol><li>FOR FUN</li><li>ISSA HIT</li><li>GLOCK IN MY PURSE</li><li>F.F.</li></ol></details>
+<details class="sleeve" style="--h:57"><summary><span class="jacket" aria-hidden="true"><b>P!NK</b></span><strong>Pink Tape</strong><small>June 30, 2023 · 26 tracks</small></summary><ol><li>Flooded The Face</li><li>Suicide Doors</li><li>Aye (feat. Travis Scott)</li><li>Crush 'Em</li><li>Amped</li><li>x2</li><li>Died and Came Back</li><li>Spin Again</li><li>That Fiya</li><li>I Gotta</li><li>Endless Fashion (feat. Nicki Minaj)</li><li>Mama, I'm Sorry</li><li>All Alone</li><li>Nakamura</li><li>Just Wanna Rock</li><li>Fire Alarm (feat. Snow Strippers)</li><li>CS</li><li>Werewolf (feat. Bring Me The Horizon)</li><li>Pluto to Mars</li><li>Patience (feat. Don Toliver)</li><li>Days Come and Go</li><li>Rehab</li><li>The End (feat. BABYMETAL)</li><li>Zoom</li><li>Of Course</li><li>Shardai</li></ol></details>
+<details class="sleeve" style="--h:96"><summary><span class="jacket" aria-hidden="true"><b>P!NK: Level 1</b></span><strong>Pink Tape: Level 1</strong><small>August 4, 2023 · 6 tracks</small></summary><ol><li>Endless Fashion (feat. Nicki Minaj)</li><li>Died and Came Back</li><li>Patience (feat. Don Toliver)</li><li>All Alone</li><li>Mama, I'm Sorry</li><li>Rehab</li></ol></details>
+<details class="sleeve" style="--h:135"><summary><span class="jacket" aria-hidden="true"><b>P!NK: Level 2</b></span><strong>Pink Tape: Level 2</strong><small>August 18, 2023 · 5 tracks</small></summary><ol><li>Zoom</li><li>Pluto to Mars</li><li>Days Come and Go</li><li>Aye (feat. Travis Scott)</li><li>I Gotta</li></ol></details>
+<details class="sleeve" style="--h:174"><summary><span class="jacket" aria-hidden="true"><b>P!NK: Level 3</b></span><strong>Pink Tape: Level 3</strong><small>August 25, 2023 · 5 tracks</small></summary><ol><li>Flooded The Face</li><li>Shardai</li><li>Of Course</li><li>That Fiya</li><li>Spin Again</li></ol></details>
+<details class="sleeve" style="--h:213"><summary><span class="jacket" aria-hidden="true"><b>P!NK: Level 4</b></span><strong>Pink Tape: Level 4</strong><small>September 1, 2023 · 5 tracks</small></summary><ol><li>Suicide Doors</li><li>Just Wanna Rock</li><li>Crush 'Em</li><li>Amped</li><li>x2</li></ol></details>
+<details class="sleeve" style="--h:252"><summary><span class="jacket" aria-hidden="true"><b>P!NK: Boss</b></span><strong>Pink Tape: Boss Battle</strong><small>September 8, 2023 · 5 tracks</small></summary><ol><li>Nakamura</li><li>Fire Alarm (feat. Snow Strippers)</li><li>CS</li><li>Werewolf (feat. Bring Me The Horizon)</li><li>The End (feat. BABYMETAL)</li></ol></details>
+<details class="sleeve" style="--h:291"><summary><span class="jacket" aria-hidden="true"><b>EA 2</b></span><strong>Eternal Atake 2</strong><small>November 1, 2024 · 16 tracks</small></summary><ol><li>We Good</li><li>Light Year (Practice)</li><li>Meteor Man</li><li>Paars In The Mars</li><li>The Rush (feat. Big Time Rush)</li><li>Not An Option</li><li>She Stank</li><li>Mr Chow</li><li>Lyft Em Up</li><li>Chips and Dip</li><li>Black Hole</li><li>Chill Bae</li><li>Goddard Song</li><li>PerkySex</li><li>Conceited</li><li>Space High</li></ol></details>
+<details class="sleeve" style="--h:330"><summary><span class="jacket" aria-hidden="true"><b>MAV</b></span><strong>Maverick &quot;Always Forever&quot;</strong><small>July 31, 2026 · 8 tracks</small></summary><ol><li>Maverick Intro</li><li>Go !</li><li>Poured</li><li>223</li><li>Yoko</li><li>Gas. Brake.</li><li>Say It Was</li><li>London</li></ol></details></div><p id="no-projects" hidden>No matching projects.</p></section></main>
   <dialog id="detail"><button class="close" id="close">×</button><div id="detail-content"></div></dialog>
   <script src="app.js"></script>
-</body>
+<script>
+const projectCards = Array.from(document.querySelectorAll('.sleeve'));
+document.getElementById('project-search').addEventListener('input', event => {
+  const query = event.target.value.trim().toLowerCase();
+  for (const card of projectCards) {
+    card.hidden = !card.querySelector('summary').textContent.toLowerCase().includes(query);
+  }
+  document.getElementById('no-projects').hidden = projectCards.some(card => !card.hidden);
+});
+</script></body>
 </html>
