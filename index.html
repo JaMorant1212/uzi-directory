@@ -81,10 +81,35 @@ body::after {
   mask-image:linear-gradient(108deg,#000,transparent 39%,transparent 62%,#000);
 }
 @media(prefers-reduced-motion:no-preference) { :root {transition:--sky .45s ease-out} }
+
+/* A contact sheet for scrubbing through the discography. */
+.era-strip{grid-column:1/-1;min-width:0;margin-top:clamp(12px,3vw,32px);border-top:1px solid #ffffff23;padding-top:14px}
+#era-reel{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:6px 3px 9px;scrollbar-width:thin;scrollbar-color:#635a73 transparent}
+#era-reel button{position:relative;isolation:isolate;flex:0 0 54px;height:56px;padding:0;overflow:hidden;border-radius:4px;border:1px solid #ffffff24;background:#201a2a;color:white;cursor:pointer;scroll-snap-align:center}
+#era-reel img{width:100%;height:100%;object-fit:cover;display:block;opacity:.56}
+#era-reel button:is(:hover,:focus-visible,[aria-pressed=true]) img{opacity:1}
+#era-reel button[aria-pressed=true]{outline:2px solid var(--sky);outline-offset:2px}
+.mast{position:sticky;top:0;z-index:6;background:#0c0b11ed;border-bottom:1px solid #ffffff18;backdrop-filter:blur(16px)}
+.mast::after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;transform-origin:left;transform:scaleX(var(--read,0));background:linear-gradient(90deg,var(--sky),#ffc4eb)}
+#catalog,#projects{scroll-margin-top:80px}
+.transport>*:active,.tabs button:active,#era-reel button:active{filter:brightness(1.35)}
+@media(prefers-reduced-motion:no-preference){
+#era-reel img{transition:opacity .18s,transform .25s}#era-reel button:hover img{transform:scale(1.11)}
+.sleeve summary .jacket img{transition:transform .28s ease-out}.sleeve summary:is(:hover,:focus-visible) .jacket img{transform:translateX(-2%) rotate(-2deg)}
+.sleeve.appear{animation:shelf-rise .38s cubic-bezier(.2,.72,.26,1) both}
+@keyframes shelf-rise{from{opacity:.55;transform:translateY(14px)}to{opacity:1;transform:none}}
+#featured-cover.swap{animation:disc-change .32s cubic-bezier(.2,.72,.26,1)}
+@keyframes disc-change{from{opacity:.35;transform:translateX(var(--entry,14px)) rotate(3deg) scale(.96)}to{opacity:1;transform:none}}
+dialog[open]{animation:panel-arrive .19s ease-out}dialog[open]::backdrop{animation:dim-in .18s ease-out}
+@keyframes panel-arrive{from{opacity:.4;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes dim-in{from{opacity:0}to{opacity:1}}
+@supports(animation-timeline:scroll()){body::after{animation:star-drift linear both;animation-timeline:scroll(root)}@keyframes star-drift{to{background-position:0 110px,0 170px,0 60px}}}
+}
+@media(max-width:650px){.mast{padding-block:12px}.hero{row-gap:14px}.era-strip{margin-top:0}#era-reel button{flex-basis:46px;height:48px}}
 </style>
 </head>
 <body>
-  <div class="mast"><a href="#" aria-label="Uzi Directory home">UZI<span>✦</span>DIRECTORY</a><nav aria-label="Main navigation"><a href="#projects">Era/Album</a><a href="#catalog">Tracks</a></nav></div><header class="hero" id="deck"><div class="deck-copy"><div class="eyebrow">LIL UZI VERT · FAN ARCHIVE</div><h1>Uzi Directory</h1><div class="lookup"><div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list" aria-label="Search archive" autocomplete="off" placeholder="Search tracks, eras, producers"><kbd>/</kbd></div><div id="suggestions" role="listbox" hidden></div></div></div><section class="turntable" aria-label="Featured recording era"><div id="featured-cover"></div><div class="deck-info" aria-live="polite"><small id="featured-date"></small><h2 id="featured-title"></h2></div><div class="transport"><button id="previous-era" aria-label="Previous era">←</button><a id="explore">Explore this era ↗</a><button id="next-era" aria-label="Next era">→</button></div></section></header>
+  <div class="mast"><a href="#" aria-label="Uzi Directory home">UZI<span>✦</span>DIRECTORY</a><nav aria-label="Main navigation"><a href="#projects">Era/Album</a><a href="#catalog">Tracks</a></nav></div><header class="hero" id="deck"><div class="deck-copy"><div class="eyebrow">LIL UZI VERT · FAN ARCHIVE</div><h1>Uzi Directory</h1><div class="lookup"><div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list" aria-label="Search archive" autocomplete="off" placeholder="Search tracks, eras, producers"><kbd>/</kbd></div><div id="suggestions" role="listbox" hidden></div></div></div><section class="turntable" aria-label="Featured recording era"><div id="featured-cover"></div><div class="deck-info" aria-live="polite"><small id="featured-date"></small><h2 id="featured-title"></h2></div><div class="transport"><button id="previous-era" aria-label="Previous era">←</button><a id="explore">Explore this era ↗</a><button id="next-era" aria-label="Next era">→</button></div></section><div class="era-strip" aria-label="Featured era selector"><div id="era-reel" role="group" aria-label="Choose a recording era"></div></div></header>
   <main>
     <section class="stats" id="stats"></section>
     <section class="collection" id="projects"><h2>Era/Album</h2><select id="shelf-kind" aria-label="Show eras or albums"><option value="era">34 recording eras</option><option value="album">21 album editions</option><option value="all">All 55 entries</option></select><input id="project-search" type="search" aria-label="Find a project" placeholder="Find an era, album or edition…"><div class="albums" id="era-grid"><details class="sleeve" data-kind="era"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" decoding="async" width="400" height="400" src="https://audio.unreleased.world/covers/lil-uzi-vert/purple-thoughtz-264b7ab6c0.jpg" alt=""></span><strong>Purple Thoughtz</strong><small>2013 · Recording era · 20 tracks</small></summary><p class="era-caption"><a href="https://www.unreleased.world/liluzivert/purple-thoughtz">Community era listing ↗</a></p><ol><li>My Nigga</li><li>Got A New One</li><li>Riggi</li><li>Don't Give A Fuck</li><li>William Aston - Cool Ass Nigga</li><li>The Get Back</li><li>White Shit [V1]</li><li>William Aston - Steaktown</li><li>12 Bars</li><li>Rich Nigga (prod. ???)</li><li>Steaktown - Steaktown Anthem</li><li>In Da Field (Freestyle)</li><li>THIS THAT SHIT</li><li>Dont Stop</li><li>Cartel</li><li>GG (Intro)</li><li>Puff</li><li>We Workin'</li><li>I Got Bandz</li><li>Did It On My Own</li></ol></details>
@@ -181,9 +206,43 @@ renderShelf();
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const anchor = (type,key,label) => '<a href="#'+type+'/'+encodeURIComponent(key)+'">'+esc(label)+'</a>';
   let selected = Math.max(0,eras.findIndex(item => item.name === 'Eternal Atake V1'));
+  const reel = byId('era-reel');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const thumbnails = eras.map((item, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.title = item.name;
+    button.setAttribute('aria-label', 'Feature ' + item.name);
+    const artwork = item.cover.querySelector('img');
+    if (artwork) {
+      const thumb = artwork.cloneNode();
+      thumb.alt = '';
+      button.append(thumb);
+    } else button.textContent = item.name;
+    button.onclick = () => feature(index);
+    button.onkeydown = event => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      const target = event.key === 'Home' ? 0 : event.key === 'End' ? eras.length - 1 : index + (event.key === 'ArrowRight' ? 1 : -1);
+      feature(target);
+      thumbnails[selected].focus({preventScroll:true});
+    };
+    reel.append(button);
+    return button;
+  });
+  let deckReady = false;
   function feature(index) {
+    byId('deck').style.setProperty('--entry',index < selected ? '-18px' : '18px');
     selected = (index + eras.length) % eras.length;
     const item = eras[selected];
+    thumbnails.forEach((button,i) => {
+      button.setAttribute('aria-pressed',String(i === selected));
+      button.tabIndex = i === selected ? 0 : -1;
+    });
+    const thumb = thumbnails[selected];
+    reel.scrollTo({left:reel.scrollLeft + thumb.getBoundingClientRect().left - reel.getBoundingClientRect().left - (reel.clientWidth-thumb.offsetWidth)/2,
+      behavior:deckReady && !reduceMotion.matches ? 'smooth' : 'instant'});
+    deckReady = true;
     const accent = {'Eternal Atake V1':'#8154ff','Pink Tape V1':'#ff469b','All White':'#c3ccde'};
     byId('deck').style.setProperty('--glow',accent[item.name] || ['#7670cf','#c34b88','#687fb8'][selected%3]);
     document.documentElement.style.setProperty('--sky', byId('deck').style.getPropertyValue('--glow'));
@@ -195,6 +254,22 @@ renderShelf();
     byId('explore').href = '#view/'+item.slug;
   }
   feature(selected);
+  const mast = document.querySelector('.mast');
+  let frame = 0;
+  function progress() {
+    frame = 0;
+    mast.style.setProperty('--read',String(Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))));
+  }
+  function queueProgress() { if(!frame) frame=requestAnimationFrame(progress); }
+  addEventListener('scroll',queueProgress,{passive:true});
+  new ResizeObserver(queueProgress).observe(document.body);
+  const reveal = new IntersectionObserver(entries=>{
+    for(const entry of entries) if(entry.isIntersecting){
+      entry.target.classList.add('appear');
+      reveal.unobserve(entry.target);
+    }
+  },{threshold:.08});
+  eraCards.forEach(item=>reveal.observe(item.card));
   byId('previous-era').onclick = () => feature(selected-1);
   byId('next-era').onclick = () => feature(selected+1);
 
