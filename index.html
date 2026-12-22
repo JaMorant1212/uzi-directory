@@ -194,9 +194,32 @@ body::before{background:linear-gradient(100deg,rgba(8,8,16,.91),rgba(8,8,16,.62)
 .radar a:focus-visible,.mast nav a:focus-visible {outline:2px solid #ffc7e7;outline-offset:3px}
 @media(max-width:700px){.radar-grid{grid-template-columns:1fr}.mast nav{flex-wrap:wrap;gap:12px}.radar{scroll-margin-top:10rem}}
 </style>
+<style>
+#lyric-lab{scroll-margin-top:9rem;margin:34px 0;color:#f8edf6}
+#lyric-lab h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.06em;line-height:1.05;margin:0}
+#lyric-lab .lyric-coverage,.lyric-status,#lyric-lab small{font: .77rem/1.5 "IBM Plex Mono",monospace;color:#e8bbd8}
+.lyric-columns{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
+.lyric-columns>div{min-width:0;border:1px solid #654858;border-radius:14px;padding:clamp(16px,3vw,28px);background:#211a24}
+.lyric-search-panel{background:linear-gradient(145deg,#392030,#211a24)!important}
+#lyric-lab fieldset{min-width:0;border:0;margin:0;padding:0}
+#lyric-lab legend,#lyric-lab h3{font-size:1.35rem;font-weight:700;margin:0 0 10px;padding:0}
+#lyric-lab input,#lyric-lab select{color:#fff0f7;background:#171119;border:1px solid #84617a;border-radius:8px;padding:10px}
+#lyric-lab input{width:100%;font-size:1rem}
+.lyric-shortcuts,.lyric-rank-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.lyric-shortcuts{margin:10px 0}.lyric-rank-head{justify-content:space-between}
+#lyric-lab button{cursor:pointer;color:#ffd5eb;background:#392b39;border:1px solid #77556a;border-radius:999px;padding:5px 10px}
+#lyric-lab :focus-visible{outline:2px solid #ffabd3;outline-offset:2px}
+.lyric-rank-panel p{color:#e1d1de;font-size:.88rem;line-height:1.5}
+.lyric-results,.lyric-ranks{margin:0;padding:0;max-height:19rem;overflow:auto;scrollbar-color:#916682 transparent}
+.lyric-results li,.lyric-ranks li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 4px;border-top:1px solid #493646}
+.lyric-ranks{counter-reset:position}.lyric-ranks li{counter-increment:position}.lyric-ranks li::before{content:counter(position,decimal-leading-zero);font:.74rem monospace;color:#d496b6}
+#lyric-lab .lyric-ranks button{margin-right:auto;background:none;border:0;padding:2px;text-align:left;font-size:1rem}
+#lyric-lab small{text-align:right}#lyric-lab a{color:#ffe3f3;text-underline-offset:3px}
+@media(max-width:720px){.lyric-columns{grid-template-columns:1fr}.mast{flex-wrap:wrap;gap:8px}.mast nav{flex-wrap:wrap;gap:10px}#lyric-lab{scroll-margin-top:12rem}}
+</style>
 </head>
 <body>
-  <div class="mast"><a href="#" aria-label="Uzi Directory home">UZI<span>✦</span>DIRECTORY</a><nav aria-label="Main navigation"><a href="#projects">Era/Album</a><a href="#catalog">Tracks</a><a href="#rumor-radar">Rumor Radar</a></nav><label class="wall-choice">Background<select id="background-era"><option value="">Follow featured era</option></select></label></div><header class="hero" id="deck"><div class="deck-copy"><div class="eyebrow">LIL UZI VERT · FAN ARCHIVE</div><h1>Uzi Directory</h1><div class="lookup"><div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list" aria-label="Search archive" autocomplete="off" placeholder="Search tracks, eras, producers"><kbd>/</kbd></div><div id="suggestions" role="listbox" hidden></div></div></div><section class="turntable" aria-label="Featured recording era"><div id="featured-cover"></div><div class="deck-info" aria-live="polite"><small id="featured-date"></small><h2 id="featured-title"></h2></div><div class="transport"><button id="previous-era" aria-label="Previous era">←</button><a id="explore">Explore this era ↗</a><button id="next-era" aria-label="Next era">→</button></div></section><div class="era-strip" aria-label="Featured era selector"><div id="era-reel" role="group" aria-label="Choose a recording era"></div></div></header>
+  <div class="mast"><a href="#" aria-label="Uzi Directory home">UZI<span>✦</span>DIRECTORY</a><nav aria-label="Main navigation"><a href="#projects">Era/Album</a><a href="#catalog">Tracks</a><a href="#lyric-lab">Lyrics</a><a href="#rumor-radar">Rumor Radar</a></nav><label class="wall-choice">Background<select id="background-era"><option value="">Follow featured era</option></select></label></div><header class="hero" id="deck"><div class="deck-copy"><div class="eyebrow">LIL UZI VERT · FAN ARCHIVE</div><h1>Uzi Directory</h1><div class="lookup"><div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list" aria-label="Search archive" autocomplete="off" placeholder="Search tracks, eras, producers"><kbd>/</kbd></div><div id="suggestions" role="listbox" hidden></div></div></div><section class="turntable" aria-label="Featured recording era"><div id="featured-cover"></div><div class="deck-info" aria-live="polite"><small id="featured-date"></small><h2 id="featured-title"></h2></div><div class="transport"><button id="previous-era" aria-label="Previous era">←</button><a id="explore">Explore this era ↗</a><button id="next-era" aria-label="Next era">→</button></div></section><div class="era-strip" aria-label="Featured era selector"><div id="era-reel" role="group" aria-label="Choose a recording era"></div></div></header>
   <main>
     <section class="radar" id="rumor-radar" aria-labelledby="radar-heading">
       <h2 id="radar-heading">Rumor Radar</h2>
@@ -216,6 +239,22 @@ body::before{background:linear-gradient(100deg,rgba(8,8,16,.91),rgba(8,8,16,.62)
       </div>
     </section>
     <section class="stats" id="stats"></section>
+    <section id="lyric-lab" aria-labelledby="lyric-heading">
+      <header><h2 id="lyric-heading">Lyric Lab</h2><p class="lyric-coverage">Search Lil Uzi Vert’s lyrics</p></header>
+      <div class="lyric-columns">
+        <div class="lyric-search-panel">
+          <fieldset disabled><legend>Find a lyric</legend>
+            <input type="search" aria-label="Search for a lyric word or phrase" placeholder="Type a word or phrase…" autocomplete="off">
+            <div class="lyric-shortcuts" aria-label="Suggested searches"><button type="button" data-topic>Fish &amp; seafood</button><button type="button">pescatarian</button><button type="button">salmon</button><button type="button">um yeah</button></div>
+          </fieldset>
+          <p class="lyric-status" role="status">Loading the lyric index…</p><ul class="lyric-results" aria-label="Matching recordings"></ul>
+        </div>
+        <div class="lyric-rank-panel"><div class="lyric-rank-head"><h3>Most said</h3><select disabled aria-label="Rank words or phrases"><option value="0">Words</option><option value="1" selected>2-word phrases</option><option value="2">3-word phrases</option></select></div>
+          <p>Ranked by mentions. Common words like “the” and “a” are filtered from the rankings. Select a phrase to see its songs.</p>
+          <ol class="lyric-ranks"></ol>
+        </div>
+      </div>
+    </section>
     <section class="collection" id="projects"><h2>Era/Album</h2><select id="shelf-kind" aria-label="Show eras or albums"><option value="era">34 recording eras</option><option value="album">21 album editions</option><option value="all">All 55 entries</option></select><input id="project-search" type="search" aria-label="Find a project" placeholder="Find an era, album or edition…"><div id="year-index" role="group" aria-label="Filter by year"></div><div class="albums" id="era-grid"><details class="sleeve" data-kind="era"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" decoding="async" width="400" height="400" data-pixels="490" src="https://audio.unreleased.world/covers/lil-uzi-vert/purple-thoughtz-264b7ab6c0.jpg" alt=""></span><strong>Purple Thoughtz</strong><small>2013 · Recording era · 20 tracks</small></summary><p class="era-caption"><a href="https://www.unreleased.world/liluzivert/purple-thoughtz">Community era listing ↗</a></p><ol><li>My Nigga</li><li>Got A New One</li><li>Riggi</li><li>Don't Give A Fuck</li><li>William Aston - Cool Ass Nigga</li><li>The Get Back</li><li>White Shit [V1]</li><li>William Aston - Steaktown</li><li>12 Bars</li><li>Rich Nigga (prod. ???)</li><li>Steaktown - Steaktown Anthem</li><li>In Da Field (Freestyle)</li><li>THIS THAT SHIT</li><li>Dont Stop</li><li>Cartel</li><li>GG (Intro)</li><li>Puff</li><li>We Workin'</li><li>I Got Bandz</li><li>Did It On My Own</li></ol></details>
 <details class="sleeve" data-kind="era"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" decoding="async" width="400" height="400" data-pixels="600" src="https://audio.unreleased.world/covers/lil-uzi-vert/home-economic-8c00389eff.jpg" alt=""></span><strong>Home Economic$</strong><small>2014 · Recording era · 6 tracks</small></summary><p class="era-caption"><a href="https://www.unreleased.world/liluzivert/home-economics">Community era listing ↗</a></p><ol><li>Servin</li><li>Reese LaFlare - Woe</li><li>Servin' Lean</li><li>Faded</li><li>Pretty Boy Anthem</li><li>400 Degrees</li></ol></details>
 <details class="sleeve" data-kind="era"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" decoding="async" width="400" height="400" data-pixels="1000" src="https://audio.unreleased.world/covers/lil-uzi-vert/the-real-uzi-76602b3bc4.jpg" alt=""></span><strong>The Real Uzi</strong><small>2014 · Recording era · 50 tracks</small></summary><p class="era-caption"><a href="https://www.unreleased.world/liluzivert/the-real-uzi">Community era listing ↗</a></p><ol><li>Ana Bree - Never Told (Remix)</li><li>A Dancer</li><li>Meek Mill - Everybody</li><li>ButterKnife</li><li>Danny Glover (Freestyle)</li><li>Flex [V4]</li><li>Homicide [V2]</li><li>Homicide [V3]</li><li>Homicide [V4]</li><li>Off-White [V4]</li><li>Wait</li><li>A$AP Lotto - POP THAT</li><li>Tony Zuko - 5 Cent</li><li>C4</li><li>What You Want [V1]</li><li>Whippin' (V1)</li><li>Kur - I Don't Give A Fuck [V1]</li><li>Young Thug - Same Damn Time [V1]</li><li>Uzi Intro</li><li>Uzi</li><li>We On It</li><li>Understand</li><li>Whippin'</li><li>Decapitator</li><li>What You Off</li><li>Tropics</li><li>Dumber</li><li>As!an Chicks</li><li>I Don't Know Nuffin</li><li>Plugged In</li><li>Like 50</li><li>Trappin Work</li><li>William Aston - Big &amp; Puff</li><li>Kur - Hella Bitches</li><li>53</li><li>Thugger Voice [V1]</li><li>Kur - Chiraq Pt. 2</li><li>Feenin (Freestyle)</li><li>Flex On Me</li><li>Gwap</li><li>Ze$ty Boys</li><li>Louis Rose - Barry White</li><li>EricXCarmichael - Permanent</li><li>U.Z.I</li><li>PHILLY ZOO (REMIX)</li><li>She On Me</li><li>DJ Diamond Kuts - Bustin in the Parking Lot</li><li>Trunk Got Birdies</li><li>Señor Guapo</li><li>DJ Nick - 187</li></ol></details>
@@ -604,4 +643,4 @@ renderShelf();
   byId('clear').addEventListener('click',()=>{showFilters();hide();});
   route();
 })();
-</script></body></html>
+</script><script src="lyric-search.js"></script></body></html>
