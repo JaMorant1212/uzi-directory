@@ -180,10 +180,41 @@ body::before{background:linear-gradient(100deg,rgba(8,8,16,.91),rgba(8,8,16,.62)
 .versions small{color:#dad5df;line-height:1.5}
 .versions p{margin:.3em 0;overflow-wrap:anywhere}
 </style>
+<style>
+.radar {scroll-margin-top:8rem;margin:28px 0 38px;color:#fff3fa}
+.radar h2 {margin:0 0 12px;font:700 clamp(1.8rem,4vw,2.7rem)/1 "Space Grotesk",sans-serif;letter-spacing:-.055em}
+.radar-grid {display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
+.radar article {position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(18px,3vw,34px);border:1px solid #66485f;border-radius:14px;background:#211822}
+.radar article:first-child {background:linear-gradient(115deg,#421e3a,#251521)}
+.radar article:first-child::after {content:"";position:absolute;z-index:-1;right:-80px;top:-115px;width:260px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 9px,#ff9ed414 10px 11px)}
+.radar .byline {font: .72rem/1.5 "IBM Plex Mono",monospace;color:#f4add4;letter-spacing:.04em}
+.radar h3 {margin:.65rem 0 .4rem;font-size:clamp(1.25rem,2.4vw,1.85rem);line-height:1.1;letter-spacing:-.035em}
+.radar p {margin:0 0 1rem;color:#ecdae5;line-height:1.5;max-width:55ch}
+.radar a {margin-top:auto;color:#ffc7e7;text-underline-offset:.24em}
+.radar a:focus-visible,.mast nav a:focus-visible {outline:2px solid #ffc7e7;outline-offset:3px}
+@media(max-width:700px){.radar-grid{grid-template-columns:1fr}.mast nav{flex-wrap:wrap;gap:12px}.radar{scroll-margin-top:10rem}}
+</style>
 </head>
 <body>
-  <div class="mast"><a href="#" aria-label="Uzi Directory home">UZI<span>✦</span>DIRECTORY</a><nav aria-label="Main navigation"><a href="#projects">Era/Album</a><a href="#catalog">Tracks</a></nav><label class="wall-choice">Background<select id="background-era"><option value="">Follow featured era</option></select></label></div><header class="hero" id="deck"><div class="deck-copy"><div class="eyebrow">LIL UZI VERT · FAN ARCHIVE</div><h1>Uzi Directory</h1><div class="lookup"><div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list" aria-label="Search archive" autocomplete="off" placeholder="Search tracks, eras, producers"><kbd>/</kbd></div><div id="suggestions" role="listbox" hidden></div></div></div><section class="turntable" aria-label="Featured recording era"><div id="featured-cover"></div><div class="deck-info" aria-live="polite"><small id="featured-date"></small><h2 id="featured-title"></h2></div><div class="transport"><button id="previous-era" aria-label="Previous era">←</button><a id="explore">Explore this era ↗</a><button id="next-era" aria-label="Next era">→</button></div></section><div class="era-strip" aria-label="Featured era selector"><div id="era-reel" role="group" aria-label="Choose a recording era"></div></div></header>
+  <div class="mast"><a href="#" aria-label="Uzi Directory home">UZI<span>✦</span>DIRECTORY</a><nav aria-label="Main navigation"><a href="#projects">Era/Album</a><a href="#catalog">Tracks</a><a href="#rumor-radar">Rumor Radar</a></nav><label class="wall-choice">Background<select id="background-era"><option value="">Follow featured era</option></select></label></div><header class="hero" id="deck"><div class="deck-copy"><div class="eyebrow">LIL UZI VERT · FAN ARCHIVE</div><h1>Uzi Directory</h1><div class="lookup"><div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list" aria-label="Search archive" autocomplete="off" placeholder="Search tracks, eras, producers"><kbd>/</kbd></div><div id="suggestions" role="listbox" hidden></div></div></div><section class="turntable" aria-label="Featured recording era"><div id="featured-cover"></div><div class="deck-info" aria-live="polite"><small id="featured-date"></small><h2 id="featured-title"></h2></div><div class="transport"><button id="previous-era" aria-label="Previous era">←</button><a id="explore">Explore this era ↗</a><button id="next-era" aria-label="Next era">→</button></div></section><div class="era-strip" aria-label="Featured era selector"><div id="era-reel" role="group" aria-label="Choose a recording era"></div></div></header>
   <main>
+    <section class="radar" id="rumor-radar" aria-labelledby="radar-heading">
+      <h2 id="radar-heading">Rumor Radar</h2>
+      <div class="radar-grid">
+        <article>
+          <div class="byline">Fan theory · <time datetime="2026-12-21">Dec 21, 2026</time></div>
+          <h3>A Christmas drop for <i>Forever Young</i>?</h3>
+          <p>Uzi shared trailers tagged #UziChristmas. That tag is the clue behind the holiday theory. The trailers leave the release date open.</p>
+          <a href="https://gelatosounds.com/news/lil-uzi-vert-forever-young-trailers">Trailer coverage at GELATO ↗</a>
+        </article>
+        <article>
+          <div class="byline">Tracklist speculation · <time datetime="2026-10-05">Oct 5, 2026</time></div>
+          <h3>Which songs make the cut?</h3>
+          <p>At ComplexCon, Don Cannon put the mixing pile at 100 songs. That gives a sense of how much music was in play, while the final tracklist remains a separate question.</p>
+          <a href="https://www.complex.com/music/a/tracewilliamcowen/lil-uzi-vert-100-songs-new-album">Don Cannon at ComplexCon ↗</a>
+        </article>
+      </div>
+    </section>
     <section class="stats" id="stats"></section>
     <section class="collection" id="projects"><h2>Era/Album</h2><select id="shelf-kind" aria-label="Show eras or albums"><option value="era">34 recording eras</option><option value="album">21 album editions</option><option value="all">All 55 entries</option></select><input id="project-search" type="search" aria-label="Find a project" placeholder="Find an era, album or edition…"><div id="year-index" role="group" aria-label="Filter by year"></div><div class="albums" id="era-grid"><details class="sleeve" data-kind="era"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" decoding="async" width="400" height="400" data-pixels="490" src="https://audio.unreleased.world/covers/lil-uzi-vert/purple-thoughtz-264b7ab6c0.jpg" alt=""></span><strong>Purple Thoughtz</strong><small>2013 · Recording era · 20 tracks</small></summary><p class="era-caption"><a href="https://www.unreleased.world/liluzivert/purple-thoughtz">Community era listing ↗</a></p><ol><li>My Nigga</li><li>Got A New One</li><li>Riggi</li><li>Don't Give A Fuck</li><li>William Aston - Cool Ass Nigga</li><li>The Get Back</li><li>White Shit [V1]</li><li>William Aston - Steaktown</li><li>12 Bars</li><li>Rich Nigga (prod. ???)</li><li>Steaktown - Steaktown Anthem</li><li>In Da Field (Freestyle)</li><li>THIS THAT SHIT</li><li>Dont Stop</li><li>Cartel</li><li>GG (Intro)</li><li>Puff</li><li>We Workin'</li><li>I Got Bandz</li><li>Did It On My Own</li></ol></details>
 <details class="sleeve" data-kind="era"><summary><span class="jacket" aria-hidden="true"><img loading="lazy" decoding="async" width="400" height="400" data-pixels="600" src="https://audio.unreleased.world/covers/lil-uzi-vert/home-economic-8c00389eff.jpg" alt=""></span><strong>Home Economic$</strong><small>2014 · Recording era · 6 tracks</small></summary><p class="era-caption"><a href="https://www.unreleased.world/liluzivert/home-economics">Community era listing ↗</a></p><ol><li>Servin</li><li>Reese LaFlare - Woe</li><li>Servin' Lean</li><li>Faded</li><li>Pretty Boy Anthem</li><li>400 Degrees</li></ol></details>
