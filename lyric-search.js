@@ -14,6 +14,7 @@
   const tokenize = s => s.normalize('NFKC').toLowerCase().replaceAll('’', "'").match(/[a-z0-9]+(?:'[a-z0-9]+)*/g) || [];
 
   async function wordId(word) {
+    word = word.replace(/^pescetarian(?=s?$|ism$)/, 'pescatarian');
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(word));
     const key = Array.from(new Uint8Array(digest,0,8), byte => byte.toString(16).padStart(2,'0')).join('');
     return vocabulary.get(key);
@@ -36,7 +37,7 @@
     }
     const ids = await Promise.all(words.map(wordId));
     if (generation !== revision) return;
-    const keywords = new Map(ids.map((id,i) => [id,words[i]]));
+    const keywords = new Map(ids.map((id,i) => [id,words[i].replace(/^pescetarian/, "pescatarian")]));
     const matches = [];
     for (const song of songs) {
       let mentions = 0;
@@ -54,8 +55,9 @@
     }
     matches.sort((a,b) => b.mentions-a.mentions || a.song.title.localeCompare(b.song.title));
     const total = matches.reduce((sum,m) => sum+m.mentions,0);
-    status.textContent = label(total,'mention')+' across '+label(matches.length,'recording')+
-      (topic ? ' · Seafood keywords include figurative uses.' : ' · Exact phrase within a lyric line.');
+    status.textContent = label(total,'indexed mention')+' across '+label(matches.length,'recording')+
+      (topic ? ' · Seafood keywords include figurative uses.' : /pesc[ae]tarian/i.test(input.value) ? ' · Includes both spellings.' : ' · Within indexed lyrics.');
+    if (!matches.length) status.textContent = 'No matches in the indexed lyrics. Some recordings have partial coverage or no transcription yet.';
     for (const {song,mentions,terms} of matches) {
       const li = document.createElement('li');
       const link = document.createElement('a');
@@ -64,6 +66,12 @@
       const info = document.createElement('small');
       info.textContent = [...terms, label(mentions,'mention')].join(' · ');
       li.append(link, info);
+      if (song.source) {
+        const citation = document.createElement("a");
+        citation.href = song.source;
+        citation.textContent = "Excerpt source";
+        li.append(citation);
+      }
       results.append(li);
     }
   }
@@ -90,13 +98,13 @@
       const data = await response.json();
       vocabulary = new Map(data.vocabulary.map((hash,i) => [hash,i+1]));
       rankings = data.rankings;
-      songs = data.songs.map(([id,title,,encoded]) => {
+      songs = data.songs.map(([id,title,source,encoded]) => {
         const bytes = atob(encoded);
         const tokens = new Uint16Array(bytes.length/2);
         for (let i=0;i<tokens.length;i++) tokens[i] = bytes.charCodeAt(2*i) + 256*bytes.charCodeAt(2*i+1);
-        return {id,title,tokens};
+        return {id,title,tokens,source: typeof source === "string" ? source : null};
       });
-      find('.lyric-coverage').textContent = label(songs.length,'indexed recording')+' · LRCLIB transcriptions of solo-credited tracks';
+      find('.lyric-coverage').textContent = label(songs.filter(s => !s.source).length,'LRCLIB transcription')+' + verified excerpts from '+label(songs.filter(s => s.source).length,'additional recording');
       find('fieldset').disabled = false;
       find('select').disabled = false;
       showRanks();
@@ -115,8 +123,9 @@
     if (button) choose(button.textContent, button.hasAttribute('data-topic'));
   };
   find('select').onchange = showRanks;
-  topic = true;
-  input.value = 'Fish & seafood';
+  const initialQuery = new URLSearchParams(location.search).get('lyric');
+  topic = !initialQuery;
+  input.value = initialQuery || 'Fish & seafood';
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); load(); }
