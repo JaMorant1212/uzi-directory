@@ -69,7 +69,7 @@
       if (song.source) {
         const citation = document.createElement("a");
         citation.href = song.source;
-        citation.textContent = "Excerpt source";
+        citation.textContent = new URL(song.source).hostname === "huggingface.co" ? "Genius via HuggingArtists" : "Excerpt source";
         li.append(citation);
       }
       results.append(li);
