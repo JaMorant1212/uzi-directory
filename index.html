@@ -608,6 +608,10 @@ renderShelf();
       ['Producers',[...people.keys()].filter(n=>norm(n).includes(q)).slice(0,5).map(n=>['producer',n,n])]
     ];
     suggest.innerHTML=groups.filter(([,items])=>items.length).map(([name,items])=>'<div role="group" aria-label="'+name+'"><small>'+name+'</small>'+items.map(x=>anchor(...x)).join('')+'</div>').join('');
+    const lyricChoice=document.createElement('a');
+    lyricChoice.href='?lyric='+encodeURIComponent(search.value.trim())+'#lyric-lab';
+    lyricChoice.textContent='Search lyrics for “'+search.value.trim()+'”';
+    suggest.append(lyricChoice);
     choices=[...suggest.querySelectorAll('a')];cursor=-1;search.removeAttribute('aria-activedescendant');
     choices.forEach((a,i)=>{a.id='choice-'+i;a.setAttribute('role','option');});
     suggest.hidden=!choices.length;search.setAttribute('aria-expanded',String(!suggest.hidden));
