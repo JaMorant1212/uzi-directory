@@ -7,6 +7,7 @@
   const status = find('.lyric-status');
   const seafood = 'pescatarian pescetarian pescatarianism pescetarianism seafood fish fishes salmon trout tuna swordfish lobster lobsters shrimp sushi oyster oysters crab crabs scallops tilapia cod halibut seaweed caviar calamari catfish crawfish'.split(' ');
   let vocabulary, rankings, songs;
+  let searchWords = [];
   let topic = false;
   let revision = 0;
   const format = n => n.toLocaleString();
@@ -26,12 +27,24 @@
     search();
   }
 
-  async function search() {
+  function addPrefixMatches(group, prefix) {
+    let lo = 0, hi = searchWords.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (searchWords[mid][0] < prefix) lo = mid + 1;
+      else hi = mid;
+    }
+    for (let i = lo; i < searchWords.length && searchWords[i][0].startsWith(prefix); i++) {
+      group.add(searchWords[i][1]);
+    }
+  }
+
+  async function search(editing = false) {
     const generation = ++revision;
     if (!songs) return;
-    results.replaceChildren();
     const words = topic ? seafood : tokenize(input.value);
     if (!words.length) {
+      results.replaceChildren();
       status.textContent = 'Enter a word or a phrase to find recordings.';
       return;
     }
@@ -43,6 +56,8 @@
       return new Set((await Promise.all([...variants].map(wordId))).filter(id => id !== undefined));
     }));
     if (generation !== revision) return;
+    const partial = editing && !topic && /[a-z0-9’']$/i.test(input.value);
+    if (partial) addPrefixMatches(groups[groups.length-1], words[words.length-1]);
     const grouped = new Map();
     for (const group of groups) {
       const key = [...group].sort().join(',');
@@ -77,6 +92,18 @@
       }
       if (mentions) matches.push({song, mentions, terms});
     }
+    // A word absent from the prefix dictionary can still occur in older transcriptions.
+    // Keep candidates for completed words while the visitor finishes typing.
+    let showingCompleted = false;
+    if (!matches.length && partial && groups.length > 1) {
+      const completed = groups.slice(0,-1);
+      for (const song of songs) {
+        if (completed.every(group => [...group].some(id => song.counts.has(id)))) {
+          matches.push({song, mentions: 0, terms: new Set()});
+        }
+      }
+      showingCompleted = matches.length > 0;
+    }
     const best = new Map();
     for (const match of matches) {
       const key = match.song.id ?? match.song.source;
@@ -95,7 +122,11 @@
       unconfirmed && format(unconfirmed)+(unconfirmed === 1 ? ' source entry' : ' source entries') + ' with unconfirmed title',
       topic && 'Seafood keywords include figurative uses.'
     ].filter(Boolean).join(' · ');
+    if (partial && matches.length) status.textContent = showingCompleted
+      ? 'Showing matches for the completed words while you type.'
+      : 'Matching words starting with “'+words[words.length-1]+'” · '+label(matches.length,'result');
     if (!matches.length) status.textContent = 'No matches in the indexed lyrics. Some recordings have partial coverage or no transcription yet.';
+    const rendered = document.createDocumentFragment();
     for (const {song,mentions,terms} of matches) {
       const li = document.createElement('li');
       const link = document.createElement('a');
@@ -103,6 +134,7 @@
       link.textContent = song.title;
       const info = document.createElement('small');
       info.textContent = mentions ? [...terms, label(mentions,'mention')].join(' · ') : 'All words in this recording';
+      if (showingCompleted) info.textContent = 'Matches completed words';
       if (song.coverage) info.textContent += ' · '+song.coverage;
       li.append(link, info);
       if (song.id && song.source) {
@@ -111,8 +143,9 @@
         citation.textContent = song.source.includes("/theelderemo/") ? "Genius transcription" : song.source.includes("/huggingartists/") ? "Genius via HuggingArtists" : song.source.includes("lrclib.net/") ? "LRCLIB" : "Lyric source";
         li.append(citation);
       }
-      results.append(li);
+      rendered.append(li);
     }
+    results.replaceChildren(rendered);
   }
 
   function showRanks() {
@@ -137,6 +170,7 @@
       const data = await response.json();
       vocabulary = new Map(data.vocabulary.map((hash,i) => [hash,i+1]));
       rankings = data.rankings;
+      searchWords = data.searchWords || [];
       const catalog = new Map(data.songs.map(row => [row[0],row[1]]));
       const archive = (data.sourceRows || []).map(([row,id,encoded]) => [
         id, catalog.get(id) || 'Genius source entry #'+(row+1)+' · title unconfirmed',
@@ -164,7 +198,10 @@
       status.append(retry);
     }
   }
-  input.oninput = () => { topic=false; search(); };
+  input.oninput = () => { topic=false; search(true); };
+  input.onkeydown = event => {
+    if (event.key === 'Enter') search();
+  };
   find('.lyric-shortcuts').onclick = event => {
     const button = event.target.closest('button');
     if (button) choose(button.textContent, button.hasAttribute('data-topic'));
