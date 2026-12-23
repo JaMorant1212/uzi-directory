@@ -7,6 +7,7 @@
   const status = find('.lyric-status');
   const seafood = 'pescatarian pescetarian pescatarianism pescetarianism seafood fish fishes salmon trout tuna swordfish lobster lobsters shrimp sushi oyster oysters crab crabs scallops tilapia cod halibut seaweed caviar calamari catfish crawfish'.split(' ');
   let vocabulary, rankings, songs;
+  let searchWords = [];
   let topic = false;
   let revision = 0;
   const format = n => n.toLocaleString();
@@ -26,54 +27,125 @@
     search();
   }
 
-  async function search() {
+  function addPrefixMatches(group, prefix) {
+    let lo = 0, hi = searchWords.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (searchWords[mid][0] < prefix) lo = mid + 1;
+      else hi = mid;
+    }
+    for (let i = lo; i < searchWords.length && searchWords[i][0].startsWith(prefix); i++) {
+      group.add(searchWords[i][1]);
+    }
+  }
+
+  async function search(editing = false) {
     const generation = ++revision;
     if (!songs) return;
-    results.replaceChildren();
     const words = topic ? seafood : tokenize(input.value);
     if (!words.length) {
+      results.replaceChildren();
       status.textContent = 'Enter a word or a phrase to find recordings.';
       return;
     }
-    const ids = await Promise.all(words.map(wordId));
+    const groups = await Promise.all(words.map(async word => {
+      const variants = new Set([word, word.replaceAll("'", "")]);
+      const contraction = word.match(/^(im|ive|ill|id|youre|youve|theyre|theyve|weve|couldnt|wouldnt|shouldnt|dont|doesnt|didnt|cant|wont|aint|isnt|wasnt|arent|werent|thats|whats|its)$/);
+      if (contraction) variants.add(word.replace(/(nt|re|ve|ll|m|d|s)$/, ending =>
+        ending === 'nt' ? "n't" : "'" + ending));
+      return new Set((await Promise.all([...variants].map(wordId))).filter(id => id !== undefined));
+    }));
     if (generation !== revision) return;
-    const keywords = new Map(ids.map((id,i) => [id,words[i].replace(/^pescetarian/, "pescatarian")]));
+    const partial = editing && !topic && /[a-z0-9’']$/i.test(input.value);
+    if (partial) addPrefixMatches(groups[groups.length-1], words[words.length-1]);
+    const grouped = new Map();
+    for (const group of groups) {
+      const key = [...group].sort().join(',');
+      if (!grouped.has(key)) grouped.set(key, {group, count: 0});
+      grouped.get(key).count++;
+    }
+    const requirements = [...grouped.values()];
     const matches = [];
+    const topicNames = new Map();
+    if (topic) groups.forEach((group, i) => {
+      for (const id of group) topicNames.set(id, words[i].replace(/^pescetarian/, 'pescatarian'));
+    });
     for (const song of songs) {
       let mentions = 0;
       const terms = new Set();
-      for (let i=0; i<song.tokens.length; i++) {
-        const token = song.tokens[i];
-        if (topic) {
-          if (!keywords.has(token)) continue;
-          terms.add(keywords.get(token));
-        } else if (token !== ids[0] || i+ids.length > song.tokens.length ||
-                   !ids.every((id,j) => id === song.tokens[i+j])) continue;
-        mentions++;
+      if (topic) {
+        for (const token of song.tokens) if (topicNames.has(token)) {
+          terms.add(topicNames.get(token));
+          mentions++;
+        }
+      } else if (requirements.every(({group}) => [...group].some(id => song.counts.has(id)))) {
+        for (let i = 0; i <= song.tokens.length - groups.length; i++) {
+          if (groups.every((group, j) => group.has(song.tokens[i+j]))) mentions++;
+        }
+        if (!mentions && groups.length > 1) {
+          // Each repeated query word must be present as many times as requested.
+          if (requirements.every(({group, count}) =>
+            [...group].reduce((n,id) => n + (song.counts.get(id) || 0), 0) >= count)) {
+            matches.push({song, mentions, terms});
+          }
+        }
       }
       if (mentions) matches.push({song, mentions, terms});
     }
-    matches.sort((a,b) => b.mentions-a.mentions || a.song.title.localeCompare(b.song.title));
-    const total = matches.reduce((sum,m) => sum+m.mentions,0);
-    status.textContent = label(total,'indexed mention')+' across '+label(matches.length,'recording')+
-      (topic ? ' · Seafood keywords include figurative uses.' : /pesc[ae]tarian/i.test(input.value) ? ' · Includes both spellings.' : ' · Within indexed lyrics.');
+    // A word absent from the prefix dictionary can still occur in older transcriptions.
+    // Keep candidates for completed words while the visitor finishes typing.
+    let showingCompleted = false;
+    if (!matches.length && partial && groups.length > 1) {
+      const completed = groups.slice(0,-1);
+      for (const song of songs) {
+        if (completed.every(group => [...group].some(id => song.counts.has(id)))) {
+          matches.push({song, mentions: 0, terms: new Set()});
+        }
+      }
+      showingCompleted = matches.length > 0;
+    }
+    const best = new Map();
+    for (const match of matches) {
+      const key = match.song.id ?? match.song.source;
+      if (!best.has(key) || best.get(key).mentions < match.mentions) best.set(key, match);
+    }
+    matches.length = 0;
+    matches.push(...best.values());
+    matches.sort((a,b) => Number(!!b.mentions)-Number(!!a.mentions) || Number(!a.song.id)-Number(!b.song.id) || b.mentions-a.mentions || a.song.title.localeCompare(b.song.title));
+    const named = matches.filter(m => m.song.id);
+    const exact = named.filter(m => m.mentions);
+    const unconfirmed = matches.length - named.length;
+    const related = named.length - exact.length;
+    status.textContent = [
+      label(exact.length, 'catalog recording') + (topic ? ' with seafood terms' : ' with an exact match'),
+      related && label(related,'other catalog recording')+' containing all words',
+      unconfirmed && format(unconfirmed)+(unconfirmed === 1 ? ' source entry' : ' source entries') + ' with unconfirmed title',
+      topic && 'Seafood keywords include figurative uses.'
+    ].filter(Boolean).join(' · ');
+    if (partial && matches.length) status.textContent = showingCompleted
+      ? 'Showing matches for the completed words while you type.'
+      : 'Matching words starting with “'+words[words.length-1]+'” · '+label(matches.length,'result');
     if (!matches.length) status.textContent = 'No matches in the indexed lyrics. Some recordings have partial coverage or no transcription yet.';
+    const rendered = document.createDocumentFragment();
     for (const {song,mentions,terms} of matches) {
       const li = document.createElement('li');
       const link = document.createElement('a');
-      link.href = '#song/'+encodeURIComponent(song.id);
+      link.href = song.id ? '#song/'+encodeURIComponent(song.id) : song.source;
       link.textContent = song.title;
       const info = document.createElement('small');
-      info.textContent = [...terms, song.coverage, label(mentions,'mention')].filter(Boolean).join(' · ');
+      info.textContent = mentions ? [...terms, label(mentions,'mention')].join(' · ') : 'All words in this recording';
+      if (showingCompleted) info.textContent = 'Matches completed words';
+      if (song.coverage) info.textContent += ' · '+song.coverage;
       li.append(link, info);
-      if (song.source) {
+      if (song.id && song.source) {
         const citation = document.createElement("a");
         citation.href = song.source;
         citation.textContent = song.source.includes("/theelderemo/") ? "Genius transcription" : song.source.includes("/huggingartists/") ? "Genius via HuggingArtists" : song.source.includes("lrclib.net/") ? "LRCLIB" : "Lyric source";
         li.append(citation);
       }
-      results.append(li);
+      rendered.append(li);
     }
+    results.replaceChildren(rendered);
   }
 
   function showRanks() {
@@ -98,13 +170,22 @@
       const data = await response.json();
       vocabulary = new Map(data.vocabulary.map((hash,i) => [hash,i+1]));
       rankings = data.rankings;
-      songs = data.songs.map(([id,title,source,encoded]) => {
+      searchWords = data.searchWords || [];
+      const catalog = new Map(data.songs.map(row => [row[0],row[1]]));
+      const archive = (data.sourceRows || []).map(([row,id,encoded]) => [
+        id, catalog.get(id) || 'Genius source entry #'+(row+1)+' · title unconfirmed',
+        'https://huggingface.co/datasets/huggingartists/lil-uzi-vert/viewer/default/train?row='+row, encoded
+      ]);
+      songs = [...data.songs, ...archive].map(([id,title,source,encoded],position) => {
         const bytes = atob(encoded);
         const tokens = new Uint16Array(bytes.length/2);
         for (let i=0;i<tokens.length;i++) tokens[i] = bytes.charCodeAt(2*i) + 256*bytes.charCodeAt(2*i+1);
-        return {id,title,tokens,coverage: data.coverage?.[id]?.coverage,source: typeof source === "number" ? "https://lrclib.net/api/get/"+source : source};
+        const words = tokens.filter(token => token !== 0);
+        const counts = new Map();
+        for (const id of words) counts.set(id, (counts.get(id) || 0) + 1);
+        return {id,title,tokens: words,counts,coverage: position < data.songs.length ? data.coverage?.[id]?.coverage : null,source: typeof source === "number" ? "https://lrclib.net/api/get/"+source : source};
       });
-      find('.lyric-coverage').textContent = label(songs.length,'indexed recording')+' · Includes full transcriptions and partial snippets';
+      find('.lyric-coverage').textContent = label(catalog.size,'catalog recording')+' · '+archive.filter(row => !row[0]).length+' additional searchable transcriptions with unconfirmed titles';
       find('fieldset').disabled = false;
       find('select').disabled = false;
       showRanks();
@@ -117,7 +198,10 @@
       status.append(retry);
     }
   }
-  input.oninput = () => { topic=false; search(); };
+  input.oninput = () => { topic=false; search(true); };
+  input.onkeydown = event => {
+    if (event.key === 'Enter') search();
+  };
   find('.lyric-shortcuts').onclick = event => {
     const button = event.target.closest('button');
     if (button) choose(button.textContent, button.hasAttribute('data-topic'));
@@ -133,3 +217,4 @@
     observer.observe(section);
   } else load();
 })();
+
