@@ -35,28 +35,54 @@
       status.textContent = 'Enter a word or a phrase to find recordings.';
       return;
     }
-    const ids = await Promise.all(words.map(wordId));
+    const groups = await Promise.all(words.map(async word => {
+      const variants = new Set([word, word.replaceAll("'", "")]);
+      const contraction = word.match(/^(im|ive|ill|id|youre|youve|theyre|theyve|weve|couldnt|wouldnt|shouldnt|dont|doesnt|didnt|cant|wont|aint|isnt|wasnt|arent|werent|thats|whats|its)$/);
+      if (contraction) variants.add(word.replace(/(nt|re|ve|ll|m|d|s)$/, ending =>
+        ending === 'nt' ? "n't" : "'" + ending));
+      return new Set((await Promise.all([...variants].map(wordId))).filter(id => id !== undefined));
+    }));
     if (generation !== revision) return;
-    const keywords = new Map(ids.map((id,i) => [id,words[i].replace(/^pescetarian/, "pescatarian")]));
+    const grouped = new Map();
+    for (const group of groups) {
+      const key = [...group].sort().join(',');
+      if (!grouped.has(key)) grouped.set(key, {group, count: 0});
+      grouped.get(key).count++;
+    }
+    const requirements = [...grouped.values()];
     const matches = [];
+    const topicNames = new Map();
+    if (topic) groups.forEach((group, i) => {
+      for (const id of group) topicNames.set(id, words[i].replace(/^pescetarian/, 'pescatarian'));
+    });
     for (const song of songs) {
       let mentions = 0;
       const terms = new Set();
-      for (let i=0; i<song.tokens.length; i++) {
-        const token = song.tokens[i];
-        if (topic) {
-          if (!keywords.has(token)) continue;
-          terms.add(keywords.get(token));
-        } else if (token !== ids[0] || i+ids.length > song.tokens.length ||
-                   !ids.every((id,j) => id === song.tokens[i+j])) continue;
-        mentions++;
+      if (topic) {
+        for (const token of song.tokens) if (topicNames.has(token)) {
+          terms.add(topicNames.get(token));
+          mentions++;
+        }
+      } else if (requirements.every(({group}) => [...group].some(id => song.counts.has(id)))) {
+        for (let i = 0; i <= song.tokens.length - groups.length; i++) {
+          if (groups.every((group, j) => group.has(song.tokens[i+j]))) mentions++;
+        }
+        if (!mentions && groups.length > 1) {
+          // Each repeated query word must be present as many times as requested.
+          if (requirements.every(({group, count}) =>
+            [...group].reduce((n,id) => n + (song.counts.get(id) || 0), 0) >= count)) {
+            matches.push({song, mentions, terms});
+          }
+        }
       }
       if (mentions) matches.push({song, mentions, terms});
     }
     matches.sort((a,b) => b.mentions-a.mentions || a.song.title.localeCompare(b.song.title));
-    const total = matches.reduce((sum,m) => sum+m.mentions,0);
-    status.textContent = label(total,'indexed mention')+' across '+label(matches.length,'recording')+
-      (topic ? ' · Seafood keywords include figurative uses.' : /pesc[ae]tarian/i.test(input.value) ? ' · Includes both spellings.' : ' · Within indexed lyrics.');
+    const exact = matches.filter(m => m.mentions);
+    const total = exact.reduce((sum,m) => sum+m.mentions,0);
+    const related = matches.length - exact.length;
+    status.textContent = label(total,'indexed mention')+' across '+label(exact.length,'recording')+
+      (topic ? ' · Seafood keywords include figurative uses.' : related ? ' · '+label(related,'other recording')+' containing all search words.' : '');
     if (!matches.length) status.textContent = 'No matches in the indexed lyrics. Some recordings have partial coverage or no transcription yet.';
     for (const {song,mentions,terms} of matches) {
       const li = document.createElement('li');
@@ -64,12 +90,12 @@
       link.href = '#song/'+encodeURIComponent(song.id);
       link.textContent = song.title;
       const info = document.createElement('small');
-      info.textContent = [...terms, song.coverage, label(mentions,'mention')].filter(Boolean).join(' · ');
+      info.textContent = mentions ? [...terms, label(mentions,'mention')].join(' · ') : 'All words in this recording';
       li.append(link, info);
       if (song.source) {
         const citation = document.createElement("a");
         citation.href = song.source;
-        citation.textContent = song.source.includes("/theelderemo/") ? "Genius transcription" : song.source.includes("/huggingartists/") ? "Genius via HuggingArtists" : song.source.includes("lrclib.net/") ? "LRCLIB" : "Lyric source";
+        citation.textContent = song.source.includes("/theelderemo/") ? "Genius transcription" : song.source.includes("/huggingartists/") ? "Genius via HuggingArtists" : "Excerpt source";
         li.append(citation);
       }
       results.append(li);
@@ -102,7 +128,10 @@
         const bytes = atob(encoded);
         const tokens = new Uint16Array(bytes.length/2);
         for (let i=0;i<tokens.length;i++) tokens[i] = bytes.charCodeAt(2*i) + 256*bytes.charCodeAt(2*i+1);
-        return {id,title,tokens,coverage: data.coverage?.[id]?.coverage,source: typeof source === "number" ? "https://lrclib.net/api/get/"+source : source};
+        const words = tokens.filter(token => token !== 0);
+        const counts = new Map();
+        for (const id of words) counts.set(id, (counts.get(id) || 0) + 1);
+        return {id,title,tokens: words,counts,source: typeof source === "string" ? source : null};
       });
       find('.lyric-coverage').textContent = label(songs.length,'indexed recording')+' · Includes full transcriptions and partial snippets';
       find('fieldset').disabled = false;
