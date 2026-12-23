@@ -20,16 +20,8 @@
       "title": "Better Than Me | Sad Hours | Better Than Me (Sad Hours)"
     },
     {
-      "id": "uzi-finessin-hearts-pt-2-left-me-lone-1456",
-      "title": "Finessin Hearts (Pt. 2) | Left Me 'Lone | Finessin Hearts Pt. 2"
-    },
-    {
       "id": "uzi-pok-mon-catch-her-1991",
       "title": "Pokémon* | Catch Her | Pokemon"
-    },
-    {
-      "id": "uzi-walking-dead-feat-lil-uzi-vert-510",
-      "title": "Walking Dead (feat. Lil Uzi Vert)"
     },
     {
       "id": "uzi-bodyrock-part-2-remix-feat-lil-uzi-vert-bodyrock-remix-boogie-513",
@@ -37,9 +29,9 @@
     }
   ],
   "lastIndexed": {
-    "id": "uzi-grab-your-popcorn-remix-feat-lil-uzi-vert-519",
+    "id": "uzi-walking-dead-feat-lil-uzi-vert-510",
     "coverage": "Uzi guest verse",
-    "lines": 27
+    "lines": 14
   },
   "partial": [
     "uzi-goose-chase-sleep-with-a-bag-bigger-bag-3580",
@@ -63,7 +55,7 @@
     "uzi-missing-me-dead-to-me-1506",
     "uzi-in-my-rari-on-my-grind-925"
   ],
-  "baseCommit": "ea61108dbbc4874a5e7a3ea90195caad0b258b77",
+  "baseCommit": "ad3ba0b392fbfd256724ceed5f35ad908b8476f9",
   "lastIndexedIds": [
     "uzi-go-175",
     "uzi-yoko-dirtiest-cup-178",
@@ -75,6 +67,7 @@
     "uzi-threesome-3-some-40",
     "uzi-rivals-feat-lil-uzi-vert-tater-tots-206",
     "uzi-i-get-it-throw-sum-in-it-3588",
-    "uzi-grab-your-popcorn-remix-feat-lil-uzi-vert-519"
+    "uzi-grab-your-popcorn-remix-feat-lil-uzi-vert-519",
+    "uzi-walking-dead-feat-lil-uzi-vert-510"
   ]
 }
