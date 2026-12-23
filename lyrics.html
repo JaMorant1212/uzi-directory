@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyric Search · Uzi Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Space+Grotesk:wght@400;500;700&display=swap"><link rel="stylesheet" href="styles.css">
+<style>
+#lyric-lab{scroll-margin-top:9rem;margin:34px 0;color:#f8edf6}
+#lyric-lab h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.06em;line-height:1.05;margin:0}
+#lyric-lab .lyric-coverage,.lyric-status,#lyric-lab small{font: .77rem/1.5 "IBM Plex Mono",monospace;color:#e8bbd8}
+.lyric-columns{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
+.lyric-columns>div{min-width:0;border:1px solid #654858;border-radius:14px;padding:clamp(16px,3vw,28px);background:#211a24}
+.lyric-search-panel{background:linear-gradient(145deg,#392030,#211a24)!important}
+#lyric-lab fieldset{min-width:0;border:0;margin:0;padding:0}
+#lyric-lab legend,#lyric-lab h3{font-size:1.35rem;font-weight:700;margin:0 0 10px;padding:0}
+#lyric-lab input,#lyric-lab select{color:#fff0f7;background:#171119;border:1px solid #84617a;border-radius:8px;padding:10px}
+#lyric-lab input{width:100%;font-size:1rem}
+.lyric-shortcuts,.lyric-rank-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.lyric-shortcuts{margin:10px 0}.lyric-rank-head{justify-content:space-between}
+#lyric-lab button{cursor:pointer;color:#ffd5eb;background:#392b39;border:1px solid #77556a;border-radius:999px;padding:5px 10px}
+#lyric-lab :focus-visible{outline:2px solid #ffabd3;outline-offset:2px}
+.lyric-rank-panel p{color:#e1d1de;font-size:.88rem;line-height:1.5}
+.lyric-results,.lyric-ranks{margin:0;padding:0;max-height:19rem;overflow:auto;scrollbar-color:#916682 transparent}
+.lyric-results li,.lyric-ranks li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 4px;border-top:1px solid #493646}
+.lyric-ranks{counter-reset:position}.lyric-ranks li{counter-increment:position}.lyric-ranks li::before{content:counter(position,decimal-leading-zero);font:.74rem monospace;color:#d496b6}
+#lyric-lab .lyric-ranks button{margin-right:auto;background:none;border:0;padding:2px;text-align:left;font-size:1rem}
+#lyric-lab small{text-align:right}#lyric-lab a{color:#ffe3f3;text-underline-offset:3px}
+@media(max-width:720px){.lyric-columns{grid-template-columns:1fr}.mast{flex-wrap:wrap;gap:8px}.mast nav{flex-wrap:wrap;gap:10px}#lyric-lab{scroll-margin-top:12rem}}
+</style>
+<style>
+body{min-height:100vh;margin:0;background:radial-gradient(ellipse at top right,#38243f,transparent 50rem),#110d17;color:#fff0f7;font-family:"Space Grotesk",sans-serif}
+.page-nav,main{width:min(1150px,92%);margin:auto}.page-nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #584152}.page-nav a{color:inherit}.page-nav>a{font-size:1.35rem;font-weight:700;text-decoration:none}.page-nav nav{display:flex;gap:18px}.lyric-results{max-height:62vh}.lyric-results li{flex-wrap:wrap}
+</style></head><body><header class="page-nav"><a href="/">Uzi Directory</a><nav aria-label="Main navigation"><a href="/#catalog">Tracks</a><a href="/lyrics.html" aria-current="page">Lyrics</a></nav></header><main>    <section id="lyric-lab" aria-labelledby="lyric-heading">
+      <header><h1 id="lyric-heading">Lyric Search</h1><p class="lyric-coverage">Search Lil Uzi Vert’s lyrics</p></header>
+      <div class="lyric-columns">
+        <div class="lyric-search-panel">
+          <fieldset disabled><legend>Find a lyric</legend>
+            <input type="search" aria-label="Search for a lyric word or phrase" placeholder="Type a word or phrase…" autocomplete="off">
+            <div class="lyric-shortcuts" aria-label="Suggested searches"><button type="button" data-topic>Fish &amp; seafood</button><button type="button">pescatarian</button><button type="button">salmon</button><button type="button">um yeah</button></div>
+          </fieldset>
+          <p class="lyric-status" role="status">Loading the lyric index…</p><ul class="lyric-results" aria-label="Matching recordings"></ul>
+        </div>
+        <div class="lyric-rank-panel"><div class="lyric-rank-head"><h3>Most said</h3><select disabled aria-label="Rank words or phrases"><option value="0">Words</option><option value="1" selected>2-word phrases</option><option value="2">3-word phrases</option></select></div>
+          <p>Ranked by mentions. Common words like “the” and “a” are filtered from the rankings. Select a phrase to see its songs.</p>
+          <ol class="lyric-ranks"></ol>
+        </div>
+      </div>
+    </section></main><script src="genius-links.js"></script><script src="lyric-search.js"></script></body></html>

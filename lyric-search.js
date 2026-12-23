@@ -106,7 +106,7 @@
     }
     const best = new Map();
     for (const match of matches) {
-      const key = match.song.id ?? match.song.source;
+      const key = match.song.id ?? match.song.geniusPage ?? match.song.source;
       if (!best.has(key) || best.get(key).mentions < match.mentions) best.set(key, match);
     }
     matches.length = 0;
@@ -114,11 +114,13 @@
     matches.sort((a,b) => Number(!!b.mentions)-Number(!!a.mentions) || Number(!a.song.id)-Number(!b.song.id) || b.mentions-a.mentions || a.song.title.localeCompare(b.song.title));
     const named = matches.filter(m => m.song.id);
     const exact = named.filter(m => m.mentions);
-    const unconfirmed = matches.length - named.length;
+    const outsideCatalog = matches.filter(m => !m.song.id && m.song.geniusPage).length;
+    const unconfirmed = matches.length - named.length - outsideCatalog;
     const related = named.length - exact.length;
     status.textContent = [
       label(exact.length, 'catalog recording') + (topic ? ' with seafood terms' : ' with an exact match'),
       related && label(related,'other catalog recording')+' containing all words',
+      outsideCatalog && label(outsideCatalog,'additional Genius song'),
       unconfirmed && format(unconfirmed)+(unconfirmed === 1 ? ' source entry' : ' source entries') + ' with unconfirmed title',
       topic && 'Seafood keywords include figurative uses.'
     ].filter(Boolean).join(' · ');
@@ -130,17 +132,20 @@
     for (const {song,mentions,terms} of matches) {
       const li = document.createElement('li');
       const link = document.createElement('a');
-      link.href = song.id ? '#song/'+encodeURIComponent(song.id) : song.source;
+      link.href = song.id ? '/#song/'+encodeURIComponent(song.id) : song.geniusPage ? 'https://genius.com/songs/'+song.geniusPage : song.source;
       link.textContent = song.title;
       const info = document.createElement('small');
       info.textContent = mentions ? [...terms, label(mentions,'mention')].join(' · ') : 'All words in this recording';
       if (showingCompleted) info.textContent = 'Matches completed words';
       if (song.coverage) info.textContent += ' · '+song.coverage;
       li.append(link, info);
+      if (song.id && !song.source?.startsWith('https://genius.com/songs/')) {
+        li.append(geniusLink(song));
+      }
       if (song.id && song.source) {
         const citation = document.createElement("a");
         citation.href = song.source;
-        citation.textContent = song.source.includes("/theelderemo/") ? "Genius transcription" : song.source.includes("/huggingartists/") ? "Genius via HuggingArtists" : song.source.includes("lrclib.net/") ? "LRCLIB" : "Lyric source";
+        citation.textContent = song.source.startsWith("https://genius.com/songs/") ? "Genius lyrics" : song.source.includes("/theelderemo/") ? "Genius transcription" : song.source.includes("/huggingartists/") ? "Genius via HuggingArtists" : song.source.includes("lrclib.net/") ? "LRCLIB" : "Lyric source";
         li.append(citation);
       }
       rendered.append(li);
@@ -172,20 +177,26 @@
       rankings = data.rankings;
       searchWords = data.searchWords || [];
       const catalog = new Map(data.songs.map(row => [row[0],row[1]]));
-      const archive = (data.sourceRows || []).map(([row,id,encoded]) => [
-        id, catalog.get(id) || 'Genius source entry #'+(row+1)+' · title unconfirmed',
-        'https://huggingface.co/datasets/huggingartists/lil-uzi-vert/viewer/default/train?row='+row, encoded
+      const external = new Map((data.geniusSongs || []).map(([page,title,artist,encoded]) =>
+        [page,[null,title+' · '+artist,'https://genius.com/songs/'+page,encoded,page]]));
+      const archive = (data.sourceRows || []).map(([row,id,encoded]) => {
+        const page = data.geniusRowPages?.[row];
+        return [id,catalog.get(id) || external.get(page)?.[1] || 'Genius source entry #'+(row+1)+' · title unconfirmed',
+          'https://huggingface.co/datasets/huggingartists/lil-uzi-vert/viewer/default/train?row='+row,encoded,page];
+      });
+      const variants = (data.geniusVariants || []).map(([id,page,encoded]) => [
+        id,catalog.get(id),'https://genius.com/songs/'+page,encoded,page
       ]);
-      songs = [...data.songs, ...archive].map(([id,title,source,encoded],position) => {
+      songs = [...data.songs,...archive,...variants,...external.values()].map(([id,title,source,encoded,geniusPage],position) => {
         const bytes = atob(encoded);
         const tokens = new Uint16Array(bytes.length/2);
         for (let i=0;i<tokens.length;i++) tokens[i] = bytes.charCodeAt(2*i) + 256*bytes.charCodeAt(2*i+1);
         const words = tokens.filter(token => token !== 0);
         const counts = new Map();
         for (const id of words) counts.set(id, (counts.get(id) || 0) + 1);
-        return {id,title,tokens: words,counts,coverage: position < data.songs.length ? data.coverage?.[id]?.coverage : null,source: typeof source === "number" ? "https://lrclib.net/api/get/"+source : source};
+        return {id,title,geniusPage,tokens: words,counts,coverage: position < data.songs.length ? data.coverage?.[id]?.coverage : null,source: typeof source === "number" ? "https://lrclib.net/api/get/"+source : source};
       });
-      find('.lyric-coverage').textContent = label(catalog.size,'catalog recording')+' · '+archive.filter(row => !row[0]).length+' additional searchable transcriptions with unconfirmed titles';
+      find('.lyric-coverage').textContent = label(catalog.size,'catalog recording')+' · '+label(external.size,'additional Genius song')+' · '+archive.filter(row => !row[0] && !row[4]).length+' additional searchable transcriptions with unconfirmed titles';
       find('fieldset').disabled = false;
       find('select').disabled = false;
       showRanks();
@@ -217,4 +228,5 @@
     observer.observe(section);
   } else load();
 })();
+
 
