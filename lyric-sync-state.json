@@ -1,0 +1,20 @@
+{
+  "checkedOn": "2026-12-23",
+  "officialArtist": "https://music.apple.com/us/artist/lil-uzi-vert/940710524",
+  "lastObservedRelease": "https://music.apple.com/us/album/grab-your-popcorn-remix-single/6809809800",
+  "pending": [
+    {
+      "id": "uzi-in-my-rari-on-my-grind-925",
+      "aliases": [
+        "In My ’Rari",
+        "On My Grind"
+      ],
+      "need": "Full transcription beyond six-line snippet; verify reported pescatarian mention."
+    }
+  ],
+  "lastIndexed": {
+    "id": "uzi-grab-your-popcorn-remix-feat-lil-uzi-vert-519",
+    "coverage": "Uzi guest verse",
+    "lines": 27
+  }
+}
