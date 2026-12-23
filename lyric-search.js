@@ -69,7 +69,7 @@
       if (song.source) {
         const citation = document.createElement("a");
         citation.href = song.source;
-        citation.textContent = new URL(song.source).hostname === "huggingface.co" ? "Genius via HuggingArtists" : "Excerpt source";
+        citation.textContent = song.source.includes("/theelderemo/") ? "Genius transcription" : song.source.includes("/huggingartists/") ? "Genius via HuggingArtists" : "Excerpt source";
         li.append(citation);
       }
       results.append(li);
@@ -104,7 +104,7 @@
         for (let i=0;i<tokens.length;i++) tokens[i] = bytes.charCodeAt(2*i) + 256*bytes.charCodeAt(2*i+1);
         return {id,title,tokens,source: typeof source === "string" ? source : null};
       });
-      find('.lyric-coverage').textContent = label(songs.filter(s => !s.source).length,'LRCLIB transcription')+' + verified excerpts from '+label(songs.filter(s => s.source).length,'additional recording');
+      find('.lyric-coverage').textContent = label(songs.length,'indexed recording')+' · Includes full transcriptions and partial snippets';
       find('fieldset').disabled = false;
       find('select').disabled = false;
       showRanks();
