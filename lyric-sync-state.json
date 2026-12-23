@@ -10,11 +10,71 @@
         "On My Grind"
       ],
       "need": "Full transcription beyond six-line snippet; verify reported pescatarian mention."
+    },
+    {
+      "id": "uzi-on-the-low-cupid-795",
+      "title": "On The Low | Cupid"
+    },
+    {
+      "id": "uzi-better-than-me-sad-hours-1423",
+      "title": "Better Than Me | Sad Hours | Better Than Me (Sad Hours)"
+    },
+    {
+      "id": "uzi-finessin-hearts-pt-2-left-me-lone-1456",
+      "title": "Finessin Hearts (Pt. 2) | Left Me 'Lone | Finessin Hearts Pt. 2"
+    },
+    {
+      "id": "uzi-pok-mon-catch-her-1991",
+      "title": "Pokémon* | Catch Her | Pokemon"
+    },
+    {
+      "id": "uzi-walking-dead-feat-lil-uzi-vert-510",
+      "title": "Walking Dead (feat. Lil Uzi Vert)"
+    },
+    {
+      "id": "uzi-bodyrock-part-2-remix-feat-lil-uzi-vert-bodyrock-remix-boogie-513",
+      "title": "BodyRock Part 2 (Remix) [feat. Lil Uzi Vert] | BodyRock ( Remix ) | Boogie"
     }
   ],
   "lastIndexed": {
     "id": "uzi-grab-your-popcorn-remix-feat-lil-uzi-vert-519",
     "coverage": "Uzi guest verse",
     "lines": 27
-  }
+  },
+  "partial": [
+    "uzi-goose-chase-sleep-with-a-bag-bigger-bag-3580",
+    "uzi-i-get-it-throw-sum-in-it-3588",
+    "uzi-pour-me-numb-2684",
+    "uzi-rags-to-riches-drip-809",
+    "uzi-stole-my-move-feel-this-one-1006",
+    "uzi-you-re-the-one-scarecrow-got-it-all-1046",
+    "uzi-all-my-sauce-861",
+    "uzi-in-my-way-money-stay-mental-state-926",
+    "uzi-daytona-v2-denim-tears-1442",
+    "uzi-hatin-v1-old-niggas-hatin-761",
+    "uzi-poppin-collars-still-the-same-1992",
+    "uzi-swagging-v2-back-up-fashion-2085",
+    "uzi-xan-today-butter-stick-to-me-1600",
+    "uzi-wetter-reject-1597",
+    "uzi-i-m-lil-uzi-vert-heater-talk-922",
+    "uzi-i-want-my-love-back-stay-in-my-lane-1481",
+    "uzi-buss-down-hatchback-scratch-that-1082",
+    "uzi-eilish-like-a-dolphin-1317",
+    "uzi-missing-me-dead-to-me-1506",
+    "uzi-in-my-rari-on-my-grind-925"
+  ],
+  "baseCommit": "ea61108dbbc4874a5e7a3ea90195caad0b258b77",
+  "lastIndexedIds": [
+    "uzi-go-175",
+    "uzi-yoko-dirtiest-cup-178",
+    "uzi-gas-brake-new-body-179",
+    "uzi-london-181",
+    "uzi-223-177",
+    "uzi-say-it-was-180",
+    "uzi-ghost-feat-lil-uzi-vert-leave-me-alone-switch-up-518",
+    "uzi-threesome-3-some-40",
+    "uzi-rivals-feat-lil-uzi-vert-tater-tots-206",
+    "uzi-i-get-it-throw-sum-in-it-3588",
+    "uzi-grab-your-popcorn-remix-feat-lil-uzi-vert-519"
+  ]
 }

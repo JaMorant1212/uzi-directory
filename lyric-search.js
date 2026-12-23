@@ -64,12 +64,12 @@
       link.href = '#song/'+encodeURIComponent(song.id);
       link.textContent = song.title;
       const info = document.createElement('small');
-      info.textContent = [...terms, label(mentions,'mention')].join(' · ');
+      info.textContent = [...terms, song.coverage, label(mentions,'mention')].filter(Boolean).join(' · ');
       li.append(link, info);
       if (song.source) {
         const citation = document.createElement("a");
         citation.href = song.source;
-        citation.textContent = song.source.includes("/theelderemo/") ? "Genius transcription" : song.source.includes("/huggingartists/") ? "Genius via HuggingArtists" : "Excerpt source";
+        citation.textContent = song.source.includes("/theelderemo/") ? "Genius transcription" : song.source.includes("/huggingartists/") ? "Genius via HuggingArtists" : song.source.includes("lrclib.net/") ? "LRCLIB" : "Lyric source";
         li.append(citation);
       }
       results.append(li);
@@ -102,7 +102,7 @@
         const bytes = atob(encoded);
         const tokens = new Uint16Array(bytes.length/2);
         for (let i=0;i<tokens.length;i++) tokens[i] = bytes.charCodeAt(2*i) + 256*bytes.charCodeAt(2*i+1);
-        return {id,title,tokens,source: typeof source === "string" ? source : null};
+        return {id,title,tokens,coverage: data.coverage?.[id]?.coverage,source: typeof source === "number" ? "https://lrclib.net/api/get/"+source : source};
       });
       find('.lyric-coverage').textContent = label(songs.length,'indexed recording')+' · Includes full transcriptions and partial snippets';
       find('fieldset').disabled = false;
