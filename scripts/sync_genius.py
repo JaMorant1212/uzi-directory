@@ -1,5 +1,6 @@
 """Refresh known Genius songs in the shared lyric index. Run from the repo root."""
 import argparse
+from collections import Counter
 import base64
 import hashlib
 import json
@@ -92,12 +93,44 @@ def read_page(page):
         return transcription(response.read(5_000_000).decode('utf-8'))
 
 
-def refresh(data, pages, state, limit, requested):
+def update_counts(data):
+    """Recount the site's featured terms against current primary transcriptions."""
+    ids = dict(data['searchWords'])
+    for n, rows in enumerate(data.get('rankings', []), 1):
+        terms = {tuple(ids[w] for w in phrase.split()): phrase for phrase, *_ in rows}
+        mentions, recordings = Counter(), Counter()
+        for *_, encoded in data['songs']:
+            words = [t for t, in struct.iter_unpack('<H', base64.b64decode(encoded)) if t]
+            phrases = zip(*(words[i:] for i in range(n)))
+            counts = Counter(terms[p] for p in phrases if p in terms)
+            mentions.update(counts)
+            recordings.update(counts.keys())
+        for row in rows:
+            row[1:] = [mentions[row[0]], recordings[row[0]]]
+        rows.sort(key=lambda row: -row[1])
+
+
+def refresh(data, pages, state, limit, requested, tracks=()):
     catalog = {row[0]: row for row in data['songs']}
     targets = {pages[key]: row for key, row in catalog.items() if key in pages}
     targets.update({row[0]: row for row in data.get('geniusSongs', [])})
+    # Only add an absent recording on a unique, already matched catalog page.
+    # Archive copies and unmatched versions must never create duplicate hits.
+    active = [t for t in tracks if t.get('status') in ('Released', 'Unreleased')
+              and t['id'] in pages]
+    page_counts = Counter(pages[t['id']] for t in active)
+    missing = {}
+    for track in active:
+        key = track['id']
+        page = pages[key]
+        if key not in catalog and page not in targets and page_counts[page] == 1:
+            missing[page] = [key, track['title'], None, '']
+    targets.update(missing)
     priority = [pages[x['id']] for x in state['pending'] if x['id'] in pages]
     priority += [pages[key] for key in state['partial'] if key in pages]
+    priority += sorted(missing)
+    if not targets:
+        return 0, []
     queue = list(dict.fromkeys([p for p in priority if p in targets] + sorted(targets)))
     if requested:
         if requested not in targets:
@@ -147,11 +180,17 @@ def refresh(data, pages, state, limit, requested):
         encoded = encode(lines, data, word_ids, hashes)
         if encoded == row[3] and str(page) in data.get('geniusRefresh', {}):
             continue
+        if page in missing:
+            data['songs'].append(row)
+            catalog[track_id] = row
         row[3] = encoded
         if isinstance(track_id, str):
             row[2] = f'https://genius.com/songs/{page}'
             # Keep coverage conservative until a full-song / vocal review.
-            data['coverage'][track_id] = {**coverage, 'vocals': 'recording including featured artists'}
+            data.setdefault('coverage', {})[track_id] = {
+                **coverage, 'vocals': 'recording including featured artists',
+                'attributionSource': row[2]
+            }
         data.setdefault('geniusRefresh', {})[str(page)] = {
             'checkedOn': date.today().isoformat(), 'words': count, 'lines': len(lines)
         }
@@ -160,6 +199,7 @@ def refresh(data, pages, state, limit, requested):
         state['geniusCursor'] = (start + checked) % len(targets)
     if changed:
         data['searchWords'] = sorted(word_ids.items())
+        update_counts(data)
     return checked, changed
 
 
@@ -180,7 +220,8 @@ def main():
     data = json.loads(index.read_text())
     pages = json.loads(Path('genius-links.json').read_text())
     state = json.loads(checkpoint.read_text())
-    checked, changed = refresh(data, pages, state, args.limit, args.page)
+    tracks = json.loads(Path('tracks.json').read_text())
+    checked, changed = refresh(data, pages, state, args.limit, args.page, tracks)
     if changed:
         write(index, data)
     if checked and not args.page:

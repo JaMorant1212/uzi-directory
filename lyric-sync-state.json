@@ -34,8 +34,8 @@
     "lines": 14
   },
   "partial": [
-    "uzi-goose-chase-sleep-with-a-bag-bigger-bag-3580",
-    "uzi-i-get-it-throw-sum-in-it-3588",
+    "uzi-goose-chase-v1-sleep-with-a-bag-bigger-bag-759",
+    "uzi-i-get-it-v1-throw-sum-in-it-766",
     "uzi-pour-me-numb-2684",
     "uzi-rags-to-riches-drip-809",
     "uzi-stole-my-move-feel-this-one-1006",
@@ -53,7 +53,19 @@
     "uzi-buss-down-hatchback-scratch-that-1082",
     "uzi-eilish-like-a-dolphin-1317",
     "uzi-missing-me-dead-to-me-1506",
-    "uzi-in-my-rari-on-my-grind-925"
+    "uzi-in-my-rari-on-my-grind-925",
+    "uzi-m-nage-feat-lil-uzi-vert-1927",
+    "uzi-swag-disease-with-playboi-carti-1600-block-824",
+    "uzi-dead-shot-473",
+    "uzi-free-game-487",
+    "uzi-crazy-girl-v1-882",
+    "uzi-i-won-t-fall-face-my-fears-1338",
+    "uzi-watch-me-sin-feat-44bo-get-high-1406",
+    "uzi-tennessee-feat-lil-uzi-vert-1583",
+    "uzi-crashed-dat-bitch-feat-lil-uzi-vert-v1-bentley-truck-1728",
+    "uzi-rare-v4-i-just-went-rare-2011",
+    "uzi-skin-crawl-v2-i-got-the-vision-2050",
+    "uzi-ugh-ugh-ugh-with-yeat-2121"
   ],
   "baseCommit": "ad3ba0b392fbfd256724ceed5f35ad908b8476f9",
   "lastIndexedIds": [
@@ -66,8 +78,13 @@
     "uzi-ghost-feat-lil-uzi-vert-leave-me-alone-switch-up-518",
     "uzi-threesome-3-some-40",
     "uzi-rivals-feat-lil-uzi-vert-tater-tots-206",
-    "uzi-i-get-it-throw-sum-in-it-3588",
+    "uzi-i-get-it-v1-throw-sum-in-it-766",
     "uzi-grab-your-popcorn-remix-feat-lil-uzi-vert-519",
     "uzi-walking-dead-feat-lil-uzi-vert-510"
-  ]
+  ],
+  "catalogImport": {
+    "newTranscriptions": 37,
+    "metadataSource": "https://github.com/theroshogolla/poopiest_rapper/blob/268e1445c8163066087604d76b74d502265fff7f/data/217208.csv",
+    "missingLinkedTracks": 213
+  }
 }
