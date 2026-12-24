@@ -14,11 +14,115 @@
   const label = (n, noun) => format(n) + ' ' + noun + (n === 1 ? '' : 's');
   const tokenize = s => s.normalize('NFKC').toLowerCase().replaceAll('’', "'").match(/[a-z0-9]+(?:'[a-z0-9]+)*/g) || [];
 
+  let localWordIds = new Map();
   async function wordId(word) {
     word = word.replace(/^pescetarian(?=s?$|ism$)/, 'pescatarian');
+    if (localWordIds.has(word)) return localWordIds.get(word);
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(word));
     const key = Array.from(new Uint8Array(digest,0,8), byte => byte.toString(16).padStart(2,'0')).join('');
     return vocabulary.get(key);
+  }
+
+  // Keep user-selected transcriptions in this tab only.
+  const localLyrics = new Map();
+  const normalizeWord = word => word.toLowerCase().normalize('NFKC')
+    .replace(/[’']/g, '').replace(/^pescetarian/, 'pescatarian');
+
+  function addContext(li, song, words, partial) {
+    const key = song.id || song.geniusPage || song.source;
+    const original = localLyrics.get(key);
+    if (original) {
+      const tokens = [...original.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu)];
+      const normalized = tokens.map(token => normalizeWord(token[0]));
+      const query = words.map(normalizeWord);
+      const hits = [];
+      for (let i = 0; i < tokens.length; i++) {
+        const length = topic ? 1 : query.length;
+        const matches = topic ? query.includes(normalized[i]) : query.every((word, j) =>
+          partial && j === length - 1 ? normalized[i+j]?.startsWith(word) : normalized[i+j] === word);
+        if (matches) hits.push([i, i+length-1]);
+      }
+      if (hits.length) {
+        const [first,last] = hits[0];
+        const start = tokens[Math.max(0,first-8)].index;
+        const tail = tokens[Math.min(tokens.length-1,last+8)];
+        const end = tail.index + tail[0].length;
+        const excerpt = document.createElement('p');
+        excerpt.style.cssText = 'flex-basis:100%;margin:.25rem 0;white-space:pre-wrap';
+        let cursor = start;
+        for (const [a,b] of hits) {
+          const from = tokens[a].index, to = tokens[b].index + tokens[b][0].length;
+          if (from < cursor || to > end) continue;
+          const bold = document.createElement('strong');
+          bold.textContent = original.slice(from,to);
+          excerpt.append(original.slice(cursor,from),bold);
+          cursor = to;
+        }
+        excerpt.append(original.slice(cursor,end));
+        li.append(excerpt);
+      }
+      if (!hits.length) {
+        const note = document.createElement('small');
+        note.textContent = 'No matching passage in the selected file.';
+        li.append(note);
+      }
+      return;
+    }
+  }
+
+  function enableLocalLyrics() {
+    const panel = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'Search a lyrics file from your device';
+    const track = document.createElement('select');
+    track.setAttribute('aria-label','Recording for the lyrics file');
+    const catalog = new Map(songs.filter(song => song.id).map(song => [song.id,song]));
+    for (const song of [...catalog.values()].sort((a,b) => a.title.localeCompare(b.title))) {
+      track.add(new Option(song.title,song.id));
+    }
+    const file = document.createElement('input');
+    file.type = 'file';
+    file.accept = '.txt,text/plain';
+    file.setAttribute('aria-label','Choose a plain-text lyrics file');
+    const notice = document.createElement('p');
+    notice.setAttribute('role','status');
+    notice.textContent = 'Choose a recording and its plain-text lyrics. The file stays in this tab.';
+    let nextLocalId = -1;
+    const localIds = new Map();
+    file.onchange = async () => {
+      if (!file.files.length) return;
+      const song = catalog.get(track.value);
+      const selected = file.files[0];
+      file.disabled = track.disabled = true;
+      try {
+        const original = await selected.text();
+        const words = tokenize(original);
+        if (!words.length) throw Error('empty lyrics');
+        for (const word of new Set(words)) {
+          if (localIds.has(word)) continue;
+          const known = await wordId(word);
+          const canonical = word.replace(/^pescetarian(?=s?$|ism$)/,'pescatarian');
+          const id = known ?? localIds.get(canonical) ?? nextLocalId--;
+          localIds.set(canonical,id);
+          localIds.set(word,id);
+          searchWords.push([word,id]);
+          searchWords.push([canonical,id]);
+        }
+        searchWords.sort((a,b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+        const tokens = words.map(word => localIds.get(word));
+        const counts = new Map();
+        for (const token of tokens) counts.set(token,(counts.get(token)||0)+1);
+        songs = songs.filter(entry => !(entry.local && entry.id === song.id));
+        songs.unshift({...song,source:null,coverage:'your lyrics file',tokens,counts,local:true});
+        localLyrics.set(song.id,original);
+        localWordIds = localIds;
+        notice.textContent = 'Searchable in this tab: '+song.title;
+        await search();
+      } catch { notice.textContent = 'Choose a readable plain-text file containing lyrics.'; }
+      finally { file.value = ''; file.disabled = track.disabled = false; }
+    };
+    panel.append(summary,notice,track,file);
+    find('fieldset').after(panel);
   }
 
   function choose(query, isTopic = false) {
@@ -139,15 +243,24 @@
       if (showingCompleted) info.textContent = 'Matches completed words';
       if (song.coverage) info.textContent += ' · '+song.coverage;
       li.append(link, info);
-      if (song.id && !song.source?.startsWith('https://genius.com/songs/')) {
-        li.append(geniusLink(song));
+      if (song.id || song.geniusPage) {
+        const directPage = song.geniusPage || song.source?.match?.(/^https:\/\/genius\.com\/songs\/(\d+)$/)?.[1];
+        const genius = geniusLink({...song, geniusPage: directPage});
+        const phrase = topic ? [...terms][0] : input.value.trim();
+        if (phrase) genius.addEventListener('click', () => {
+          if (genius.pathname.startsWith('/songs/')) {
+            genius.hash = ':~:text='+encodeURIComponent(phrase).replaceAll('-', '%2D');
+          }
+        });
+        li.append(genius);
       }
-      if (song.id && song.source) {
+      if (song.id && song.source && !song.source.startsWith("https://genius.com/songs/")) {
         const citation = document.createElement("a");
         citation.href = song.source;
         citation.textContent = song.source.startsWith("https://genius.com/songs/") ? "Genius lyrics" : song.source.includes("/theelderemo/") ? "Genius transcription" : song.source.includes("/huggingartists/") ? "Genius via HuggingArtists" : song.source.includes("lrclib.net/") ? "LRCLIB" : "Lyric source";
         li.append(citation);
       }
+      addContext(li, song, words, partial);
       rendered.append(li);
     }
     results.replaceChildren(rendered);
@@ -199,6 +312,7 @@
       find('.lyric-coverage').textContent = label(catalog.size,'catalog recording')+' · '+label(external.size,'additional Genius song')+' · '+archive.filter(row => !row[0] && !row[4]).length+' additional searchable transcriptions with unconfirmed titles';
       find('fieldset').disabled = false;
       find('select').disabled = false;
+      enableLocalLyrics();
       showRanks();
       await search();
     } catch {
