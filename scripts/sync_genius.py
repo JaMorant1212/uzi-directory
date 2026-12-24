@@ -55,7 +55,11 @@ def transcription(html):
     text = ''.join(parser.parts)
     if parser.depth or re.search(r'(?i)\b(lyrics from (a )?snipp?et|lyrics will be available|unreleased lyrics)\b', text):
         return []
-    text = re.sub(r'\[[^\]\n]*\]', '\n', text)
+    return tokenize_lines(text)
+
+
+def tokenize_lines(text):
+    text = re.sub(r'\[[^\]]*\]', '\n', text)
     lines = []
     for line in text.splitlines():
         normalized = unicodedata.normalize('NFKC', line).lower().replace('’', "'")
@@ -110,7 +114,53 @@ def update_counts(data):
         rows.sort(key=lambda row: -row[1])
 
 
-def refresh(data, pages, state, limit, requested, tracks=()):
+def read_archive(path):
+    """Read a local LyricsGenius artist/song export or reviewed Genius records.
+
+    Each record has id, url (the Genius page), lyrics and optionally source
+    (a permanent link to the archive) and track_id (a stricter catalog check).
+    No network requests, including when a page is absent from the export.
+    """
+    raw = json.loads(path.read_text(encoding='utf-8-sig'))
+    records = raw.get('songs', [raw]) if isinstance(raw, dict) else raw
+    pages = {}
+    for entry in records:
+        page = int(entry['id'])
+        url = urlparse(entry['url'])
+        if page <= 0 or url.scheme != 'https' or url.netloc not in ('genius.com', 'www.genius.com'):
+            raise ValueError(f'Invalid Genius URL for {page}')
+        if url.path != f'/songs/{page}' and not re.fullmatch(r'/[^/]+-lyrics', url.path):
+            raise ValueError(f'Invalid Genius song path for {page}')
+        source = entry.get('source') or f'https://genius.com/songs/{page}'
+        link = urlparse(source)
+        if link.scheme != 'https' or not link.hostname or link.username or link.password:
+            raise ValueError(f'Invalid archive citation for {page}')
+        text = entry.get('lyrics') or ''
+        if re.search(r'(?i)lyrics not found|no lyrics available|access denied|verify you are human|'
+                     r'just a moment|captcha|tickets as low as|lyrics from (?:a )?snipp?et|'
+                     r'lyrics will be available|unreleased lyrics|<html|<script', text):
+            continue
+        text = re.sub(r'(?i)^\s*\d+\s*contributors?[^\n]*?lyrics(?=\s|\[)', '', text)
+        text = re.sub(r'(?i)you might also like|\d*embed\s*$', '\n', text)
+        lines = tokenize_lines(text)
+        if page in pages:
+            raise ValueError(f'Duplicate page in export: {page}')
+        if lines:
+            pages[page] = (lines, source, entry.get('track_id'))
+    return pages
+
+
+def same_recording(old, lines, dictionary):
+    """Require overlap across the existing text before extending a recording."""
+    def triples(words):
+        normalized = [w.replace("'", "") for w in words]
+        return set(zip(normalized, normalized[1:], normalized[2:]))
+    known = triples(dictionary.get(t, '?') for t, in struct.iter_unpack('<H', old) if t)
+    proposed = triples(word for line in lines for word in line)
+    return len(known) >= 8 and len(known & proposed) >= 0.55 * len(known)
+
+
+def refresh(data, pages, state, limit, requested, tracks=(), archive=None):
     catalog = {row[0]: row for row in data['songs']}
     targets = {pages[key]: row for key, row in catalog.items() if key in pages}
     targets.update({row[0]: row for row in data.get('geniusSongs', [])})
@@ -132,7 +182,12 @@ def refresh(data, pages, state, limit, requested, tracks=()):
     if not targets:
         return 0, []
     queue = list(dict.fromkeys([p for p in priority if p in targets] + sorted(targets)))
-    if requested:
+    if archive is not None:
+        queue = [p for p in queue if p in archive and (not requested or p == requested)]
+        if requested and not queue:
+            print(f'Genius {requested}: no matching archived transcription')
+        queue = queue[:limit]
+    elif requested:
         if requested not in targets:
             raise ValueError('Unknown Genius page')
         queue = [requested]
@@ -143,13 +198,21 @@ def refresh(data, pages, state, limit, requested, tracks=()):
     word_ids = dict(data['searchWords'])
     hashes = {key: i+1 for i, key in enumerate(data['vocabulary'])}
     changed = []
+    dictionary = {i: w for w, i in data['searchWords']}
     checked = 0
     for page in queue:
         row = targets[page]
-        if checked:
+        if checked and archive is None:
             time.sleep(1.5)
+        source = f'https://genius.com/songs/{page}'
         try:
-            lines = read_page(page)
+            if archive is None:
+                lines = read_page(page)
+            else:
+                lines, source, expected_id = archive[page]
+                if expected_id is not None and expected_id != row[0]:
+                    print(f'Genius {page}: different recording, skipped')
+                    continue
         except HTTPError as error:
             if error.code in (401, 403, 429) or error.code >= 500:
                 print(f'Genius {page}: HTTP {error.code}. Batch stopped.')
@@ -168,6 +231,12 @@ def refresh(data, pages, state, limit, requested, tracks=()):
         if count < max(previous, 40):
             print(f'Genius {page}: insufficient text, kept existing record')
             continue
+        if archive is not None and previous:
+            if count == previous or str(page) in data.get('geniusRefresh', {}):
+                continue
+            if not same_recording(old, lines, dictionary):
+                print(f'Genius {page}: text differs from current recording, skipped')
+                continue
         track_id = row[0]
         coverage = data.get('coverage', {}).get(track_id, {})
         if coverage.get('coverage') == 'guest verse':
@@ -183,19 +252,30 @@ def refresh(data, pages, state, limit, requested, tracks=()):
         if page in missing:
             data['songs'].append(row)
             catalog[track_id] = row
+        if previous and row[3] != encoded:
+            # Keep the older wording searchable separately, never concatenate verses.
+            alternate = [track_id, page, row[2] if isinstance(track_id, str) else None, row[3]]
+            prior = data.setdefault('previousLyrics', [])
+            if alternate not in prior:
+                prior.append(alternate)
         row[3] = encoded
         if isinstance(track_id, str):
-            row[2] = f'https://genius.com/songs/{page}'
+            row[2] = source
             # Keep coverage conservative until a full-song / vocal review.
             data.setdefault('coverage', {})[track_id] = {
                 **coverage, 'vocals': 'recording including featured artists',
                 'attributionSource': row[2]
             }
-        data.setdefault('geniusRefresh', {})[str(page)] = {
-            'checkedOn': date.today().isoformat(), 'words': count, 'lines': len(lines)
-        }
+        if archive is None:
+            data.setdefault('geniusRefresh', {})[str(page)] = {
+                'checkedOn': date.today().isoformat(), 'words': count, 'lines': len(lines)
+            }
+        else:
+            data.setdefault('geniusArchive', {})[str(page)] = {
+                'source': source, 'words': count, 'lines': len(lines)
+            }
         changed.append(page)
-    if checked and not requested:
+    if archive is None and checked and not requested:
         state['geniusCursor'] = (start + checked) % len(targets)
     if changed:
         data['searchWords'] = sorted(word_ids.items())
@@ -212,8 +292,9 @@ def write(path, data, pretty=False):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--limit', type=int, default=20)
+    parser.add_argument('--limit', type=int, help='Page limit (default 20 live or all offline)')
     parser.add_argument('--page', type=int)
+    parser.add_argument('--archive', type=Path, help='Import a local Genius JSON export offline')
     args = parser.parse_args()
     index = Path('lyric-index.json')
     checkpoint = Path('lyric-sync-state.json')
@@ -221,10 +302,14 @@ def main():
     pages = json.loads(Path('genius-links.json').read_text())
     state = json.loads(checkpoint.read_text())
     tracks = json.loads(Path('tracks.json').read_text())
-    checked, changed = refresh(data, pages, state, args.limit, args.page, tracks)
+    archive = read_archive(args.archive) if args.archive else None
+    limit = args.limit if args.limit is not None else (20 if archive is None else len(archive))
+    if limit < 1:
+        parser.error('No pages to check')
+    checked, changed = refresh(data, pages, state, limit, args.page, tracks, archive)
     if changed:
         write(index, data)
-    if checked and not args.page:
+    if not args.archive and checked and not args.page:
         write(checkpoint, state, pretty=True)
     print('Checked', checked, 'updated', changed)
     if not checked:

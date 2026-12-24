@@ -362,6 +362,11 @@
       const variants = (data.geniusVariants || []).map(([id,page,encoded]) => [
         id,catalog.get(id),'https://genius.com/songs/'+page,encoded,page
       ]);
+      for (const [key,page,source,encoded] of data.previousLyrics || []) {
+        const id = typeof key === 'string' ? key : null;
+        const title = id ? catalog.get(id) : external.get(page)?.[1];
+        if (title) variants.push([id,title,source ?? 'https://genius.com/songs/'+page,encoded,page]);
+      }
       songs = [...data.songs,...archive,...variants,...external.values()].map(([id,title,source,encoded,geniusPage],position) => {
         const bytes = atob(encoded);
         const tokens = new Uint16Array(bytes.length/2);

@@ -85,6 +85,18 @@
   "catalogImport": {
     "newTranscriptions": 37,
     "metadataSource": "https://github.com/theroshogolla/poopiest_rapper/blob/268e1445c8163066087604d76b74d502265fff7f/data/217208.csv",
-    "missingLinkedTracks": 213
+    "missingLinkedTracks": 210
+  },
+  "geniusArchiveImport": {
+    "recordCount": 12,
+    "verseVaultRows": {
+      "9430555": 6509,
+      "7949263": 32021,
+      "8483678": 35872,
+      "6863397": 38282,
+      "8341407": 38290,
+      "8136876": 17550
+    },
+    "verseVaultMethod": "https://github.com/gwealm/VerseVault/blob/1d0f5e013b5fd9ce70d80ba6581149ab12a1052e/docs/report.pdf"
   }
 }
