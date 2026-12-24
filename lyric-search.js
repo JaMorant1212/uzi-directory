@@ -268,7 +268,7 @@
 
   function showRanks() {
     ranks.replaceChildren();
-    for (const [phrase, mentions, recordings] of rankings[Number(find('select').value)]) {
+    for (const [phrase, mentions, recordings] of rankings[Number(find('.lyric-rank-head select').value)]) {
       const li = document.createElement('li');
       const button = document.createElement('button');
       button.type = 'button';
@@ -311,7 +311,7 @@
       });
       find('.lyric-coverage').textContent = label(catalog.size,'catalog recording')+' · '+label(external.size,'additional Genius song')+' · '+archive.filter(row => !row[0] && !row[4]).length+' additional searchable transcriptions with unconfirmed titles';
       find('fieldset').disabled = false;
-      find('select').disabled = false;
+      find('.lyric-rank-head select').disabled = false;
       enableLocalLyrics();
       showRanks();
       await search();
@@ -331,7 +331,7 @@
     const button = event.target.closest('button');
     if (button) choose(button.textContent, button.hasAttribute('data-topic'));
   };
-  find('select').onchange = showRanks;
+  find('.lyric-rank-head select').onchange = showRanks;
   const initialQuery = new URLSearchParams(location.search).get('lyric');
   topic = !initialQuery;
   input.value = initialQuery || 'Fish & seafood';
