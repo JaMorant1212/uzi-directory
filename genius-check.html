@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Genius search test · Uzi Directory</title>
+<style>
+*{box-sizing:border-box}body{background:#140f1b;color:#faf5fb;font:16px/1.5 system-ui;margin:0}
+main{max-width:650px;margin:8vh auto;padding:24px}a,small{color:#f0afd8}h1{letter-spacing:-.04em;margin:.6em 0 .2em}
+section{padding:18px 0;border-top:1px solid #4b3851}p{color:#d4c4d9}output{display:block;color:#f3cce3;margin-top:5px}
+button{border:0;font:inherit;font-weight:650;padding:10px 18px;border-radius:9px;background:#f4b6dc;color:#231424;cursor:pointer;margin:6px 0 26px}button:disabled{opacity:.55;cursor:default}
+</style></head><body><main>
+<a href="/lyrics.html">← Uzi Directory</a>
+<h1>Genius search test</h1>
+<p>Send two fixed lyric searches directly to Genius from this browser. No local results, account credentials or saved searches are used.</p>
+<button id="run">Run both searches</button>
+<section><small>Known match · Pudgy</small><br><strong>pearly</strong><output>Ready</output></section>
+<section><small>Reported match · On My Grind</small><br><strong>pescatarian</strong><output>Ready</output></section>
+<p id="summary" role="status">Each test checks the first 20 results for the exact Genius song ID.</p>
+<script>
+const run = document.querySelector('#run');
+const summary = document.querySelector('#summary');
+async function check(section, id) {
+  const out = section.querySelector('output');
+  const query = section.querySelector('strong').textContent;
+  out.textContent = 'Checking…';
+  const url = new URL('https://genius.com/api/search/lyric');
+  url.search = new URLSearchParams({q:query, per_page:20, page:1});
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const response = await fetch(url, {mode:'cors', credentials:'omit', cache:'no-store', signal:controller.signal});
+    if (!response.ok) {
+      out.textContent = 'HTTP ' + response.status + ' · Search unavailable';
+      return false;
+    }
+    const data = await response.json();
+    const sections = data?.response?.sections;
+    if (!Array.isArray(sections) || !sections.some(s => Array.isArray(s.hits))) {
+      out.textContent = 'Unexpected search response';
+      return false;
+    }
+    const hits = sections.flatMap(s => s.hits || []);
+    const found = hits.find(h => Number(h.result?.id) === id);
+    out.textContent = found ? 'Match · ' + found.result.title + ' · Genius ID ' + id :
+      'Search succeeded · ID ' + id + ' absent from ' + hits.length + ' returned results';
+    return true;
+  } catch (e) {
+    out.textContent = e.name === 'AbortError' ? 'Timed out' : e.name === 'SyntaxError' ?
+      'Response was not JSON' : 'Browser could not read the response · Network or cross-origin restriction';
+    return false;
+  } finally { clearTimeout(timer); }
+}
+run.onclick = async () => {
+  run.disabled = true;
+  summary.textContent = 'Checking Genius…';
+  const sections = document.querySelectorAll('section');
+  const results = await Promise.all([check(sections[0],8483678),check(sections[1],5666630)]);
+  summary.textContent = results.filter(Boolean).length + ' of 2 searches returned readable results. An unreadable response cannot tell us whether a lyric matches.';
+  run.textContent = 'Test complete';
+};
+</script></main></body></html>
