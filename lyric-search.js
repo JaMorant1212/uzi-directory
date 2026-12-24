@@ -23,6 +23,45 @@
     return vocabulary.get(key);
   }
 
+  // Shared results use the index's own word dictionary. Keep line boundaries
+  // for display while allowing phrase matches across adjacent lines.
+  const displayWords = new Map();
+
+  function addIndexedContext(li, song, start, length) {
+    if (start < 0) return;
+    const excerpt = document.createElement('p');
+    excerpt.className = 'lyric-excerpt';
+    if (song.correction) {
+      const bold = document.createElement('strong');
+      bold.textContent = song.correction;
+      excerpt.append(bold, ' · Reported match. Surrounding lyrics pending.');
+      li.append(excerpt);
+      return;
+    }
+    const last = start + length;
+    let left = start, right = last;
+    const radius = Math.max(0, Math.floor((10 - length) / 2));
+    while (left > 0 && start - left < radius && displayWords.has(song.tokens[left-1])) left--;
+    while (right < song.tokens.length && right - last < radius && displayWords.has(song.tokens[right])) right++;
+    const bold = document.createElement('strong');
+    if (left > 0) excerpt.append('… ');
+    for (let i = left; i < right; i++) {
+      const word = displayWords.get(song.tokens[i]);
+      if (!word) return;
+      const separator = song.breaks.has(i) ? '\n' : ' ';
+      if (i === start) {
+        if (i > left) excerpt.append(separator);
+        excerpt.append(bold);
+      }
+      const matched = i >= start && i < last;
+      const parent = matched ? bold : excerpt;
+      if (i !== start && i !== left) parent.append(separator);
+      parent.append(word);
+    }
+    if (right < song.tokens.length) excerpt.append(' …');
+    li.append(excerpt);
+  }
+
   // Keep user-selected transcriptions in this tab only.
   const localLyrics = new Map();
   const normalizeWord = word => word.toLowerCase().normalize('NFKC')
@@ -76,7 +115,7 @@
     summary.textContent = 'Search a lyrics file from your device';
     const track = document.createElement('select');
     track.setAttribute('aria-label','Recording for the lyrics file');
-    const catalog = new Map(songs.filter(song => song.id).map(song => [song.id,song]));
+    const catalog = new Map(songs.filter(song => song.id && !song.correction).map(song => [song.id,song]));
     for (const song of [...catalog.values()].sort((a,b) => a.title.localeCompare(b.title))) {
       track.add(new Option(song.title,song.id));
     }
@@ -143,6 +182,13 @@
     }
   }
 
+  function matchPriority({song, mentions}) {
+    if (!mentions) return 0;
+    if (song.local) return 4;
+    if (song.direct) return 3;
+    return song.correction ? 1 : 2;
+  }
+
   async function search(editing = false) {
     const generation = ++revision;
     if (!songs) return;
@@ -176,15 +222,22 @@
     });
     for (const song of songs) {
       let mentions = 0;
+      let firstMatch = -1;
       const terms = new Set();
       if (topic) {
-        for (const token of song.tokens) if (topicNames.has(token)) {
+        for (let i = 0; i < song.tokens.length; i++) {
+          const token = song.tokens[i];
+          if (!topicNames.has(token)) continue;
+          if (firstMatch < 0) firstMatch = i;
           terms.add(topicNames.get(token));
           mentions++;
         }
       } else if (requirements.every(({group}) => [...group].some(id => song.counts.has(id)))) {
         for (let i = 0; i <= song.tokens.length - groups.length; i++) {
-          if (groups.every((group, j) => group.has(song.tokens[i+j]))) mentions++;
+          if (groups.every((group, j) => group.has(song.tokens[i+j]))) {
+            if (firstMatch < 0) firstMatch = i;
+            mentions++;
+          }
         }
         if (!mentions && groups.length > 1) {
           // Each repeated query word must be present as many times as requested.
@@ -194,7 +247,7 @@
           }
         }
       }
-      if (mentions) matches.push({song, mentions, terms});
+      if (mentions) matches.push({song, mentions, terms, firstMatch});
     }
     // A word absent from the prefix dictionary can still occur in older transcriptions.
     // Keep candidates for completed words while the visitor finishes typing.
@@ -211,7 +264,11 @@
     const best = new Map();
     for (const match of matches) {
       const key = match.song.id ?? match.song.geniusPage ?? match.song.source;
-      if (!best.has(key) || best.get(key).mentions < match.mentions) best.set(key, match);
+      const previous = best.get(key);
+      if (!previous || matchPriority(match) > matchPriority(previous) ||
+          (matchPriority(match) === matchPriority(previous) && match.mentions > previous.mentions)) {
+        best.set(key, match);
+      }
     }
     matches.length = 0;
     matches.push(...best.values());
@@ -233,7 +290,7 @@
       : 'Matching words starting with “'+words[words.length-1]+'” · '+label(matches.length,'result');
     if (!matches.length) status.textContent = 'No matches in the indexed lyrics. Some recordings have partial coverage or no transcription yet.';
     const rendered = document.createDocumentFragment();
-    for (const {song,mentions,terms} of matches) {
+    for (const {song,mentions,terms,firstMatch = -1} of matches) {
       const li = document.createElement('li');
       const link = document.createElement('a');
       link.href = song.id ? '/#song/'+encodeURIComponent(song.id) : song.geniusPage ? 'https://genius.com/songs/'+song.geniusPage : song.source;
@@ -241,6 +298,7 @@
       const info = document.createElement('small');
       info.textContent = mentions ? [...terms, label(mentions,'mention')].join(' · ') : 'All words in this recording';
       if (showingCompleted) info.textContent = 'Matches completed words';
+      if (song.correction) info.textContent = 'Owner correction';
       if (song.coverage) info.textContent += ' · '+song.coverage;
       li.append(link, info);
       if (song.id || song.geniusPage) {
@@ -260,7 +318,8 @@
         citation.textContent = song.source.startsWith("https://genius.com/songs/") ? "Genius lyrics" : song.source.includes("/theelderemo/") ? "Genius transcription" : song.source.includes("/huggingartists/") ? "Genius via HuggingArtists" : song.source.includes("lrclib.net/") ? "LRCLIB" : "Lyric source";
         li.append(citation);
       }
-      addContext(li, song, words, partial);
+      if (song.local) addContext(li, song, words, partial);
+      else addIndexedContext(li, song, firstMatch, topic ? 1 : words.length);
       rendered.append(li);
     }
     results.replaceChildren(rendered);
@@ -289,6 +348,9 @@
       vocabulary = new Map(data.vocabulary.map((hash,i) => [hash,i+1]));
       rankings = data.rankings;
       searchWords = data.searchWords || [];
+      for (const [word,id] of searchWords) {
+        if (!displayWords.has(id)) displayWords.set(id,word);
+      }
       const catalog = new Map(data.songs.map(row => [row[0],row[1]]));
       const external = new Map((data.geniusSongs || []).map(([page,title,artist,encoded]) =>
         [page,[null,title+' · '+artist,'https://genius.com/songs/'+page,encoded,page]]));
@@ -304,11 +366,28 @@
         const bytes = atob(encoded);
         const tokens = new Uint16Array(bytes.length/2);
         for (let i=0;i<tokens.length;i++) tokens[i] = bytes.charCodeAt(2*i) + 256*bytes.charCodeAt(2*i+1);
+        const breaks = new Set();
+        let positionInSong = 0;
+        for (const token of tokens) {
+          if (token === 0) breaks.add(positionInSong);
+          else positionInSong++;
+        }
         const words = tokens.filter(token => token !== 0);
         const counts = new Map();
         for (const id of words) counts.set(id, (counts.get(id) || 0) + 1);
-        return {id,title,geniusPage,tokens: words,counts,coverage: position < data.songs.length ? data.coverage?.[id]?.coverage : null,source: typeof source === "number" ? "https://lrclib.net/api/get/"+source : source};
+        const page = geniusPage || String(source).match(/^https:\/\/genius\.com\/songs\/(\d+)$/)?.[1];
+        const primary = position < data.songs.length || position >= data.songs.length + archive.length + variants.length;
+        const direct = primary && !!data.geniusRefresh?.[page];
+        return {id,title,geniusPage,direct,tokens: words,counts,breaks,coverage: position < data.songs.length ? data.coverage?.[id]?.coverage : null,source: typeof source === "number" ? "https://lrclib.net/api/get/"+source : source};
       });
+      // An isolated correction must never create a phrase next to a snippet.
+      for (const {id,word,page} of data.corrections || []) {
+        const token = await wordId(word);
+        if (!catalog.has(id) || token === undefined) continue;
+        if (songs.some(song => song.id === id && song.counts.has(token))) continue;
+        songs.push({id,title:catalog.get(id),geniusPage:page,correction:word,
+          coverage:'partial',tokens:[token],counts:new Map([[token,1]])});
+      }
       find('.lyric-coverage').textContent = label(catalog.size,'catalog recording')+' · '+label(external.size,'additional Genius song')+' · '+archive.filter(row => !row[0] && !row[4]).length+' additional searchable transcriptions with unconfirmed titles';
       find('fieldset').disabled = false;
       find('.lyric-rank-head select').disabled = false;
