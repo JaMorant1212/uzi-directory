@@ -14,13 +14,13 @@ const geniusLink = (() => {
     link.className = 'record-link';
     link.addEventListener('click', event => event.stopPropagation());
     function setDirectLink() {
-      const id = pages?.[track.id];
+      const id = Number(track.geniusPage) || pages?.[track.id];
       if (Number.isSafeInteger(id) && id > 0) {
         link.href = 'https://genius.com/songs/'+id;
         link.textContent = 'View lyrics on Genius ↗';
       }
     }
-    if (pages) setDirectLink();
+    if (pages || track.geniusPage) setDirectLink();
     else loaded.then(setDirectLink);
     return link;
   };
